@@ -1,0 +1,16 @@
+{
+  "name": "YKS 2028 Koçum",
+  "short_name": "YKS Koçum",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%23161618'/><text x='50%25' y='55%25' font-size='84' font-family='sans-serif' font-weight='bold' fill='%23a78bfa' text-anchor='middle' dominant-baseline='middle'>Y</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>YKS 2028 Koçum</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #000000;
+      --bg-secondary: #111113;
+      --card: #161618;
+      --card-elevated: #1c1c1f;
+      --card-press: #242428;
+      --separator: rgba(255, 255, 255, 0.085);
+      --separator-strong: rgba(255, 255, 255, 0.14);
+      --text: #f5f5f7;
+      --text-secondary: #98989f;
+      --text-tertiary: #63636a;
+      --accent: #a78bfa;
+      --accent-solid: #7c3aed;
+      --accent-soft: rgba(167, 139, 250, 0.12);
+      --accent-border: rgba(167, 139, 250, 0.24);
+      --green: #30d158;
+      --green-soft: rgba(48, 209, 88, 0.14);
+      --amber: #ff9f0a;
+      --amber-soft: rgba(255, 159, 10, 0.14);
+      --red: #ff453a;
+      --red-soft: rgba(255, 69, 58, 0.14);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --tab-h: 62px;
+      --safe-b: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="ocean"] {
+      --accent: #38bdf8;
+      --accent-solid: #0284c7;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.25);
+    }
+    [data-theme="forest"] {
+      --accent: #34d399;
+      --accent-solid: #059669;
+      --accent-soft: rgba(52, 211, 153, 0.12);
+      --accent-border: rgba(52, 211, 153, 0.25);
+    }
+    [data-theme="amber"] {
+      --accent: #fbbf24;
+      --accent-solid: #d97706;
+      --accent-soft: rgba(251, 191, 36, 0.12);
+      --accent-border: rgba(251, 191, 36, 0.25);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px; line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh; overflow-x: hidden;
+    }
+
+    body { padding-bottom: calc(var(--tab-h) + 74px + var(--safe-b)); }
+
+    button, input, select { font: inherit; color: inherit; }
+    button { border: none; background: none; cursor: pointer; padding: 0; }
+
+    svg.ico {
+      width: 19px; height: 19px; stroke: currentColor; fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+    }
+    svg.ico-sm { width: 15px; height: 15px; stroke-width: 2; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 20; height: 52px; padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .topbar-group { display: flex; align-items: center; gap: 6px; }
+    .nav-icon-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: grid; place-items: center; color: var(--text-secondary);
+      position: relative; transition: background 0.15s, color 0.15s;
+    }
+    .nav-icon-btn:active { background: var(--card-elevated); color: var(--text); }
+    .notif-dot {
+      position: absolute; top: 6px; right: 7px; width: 7px; height: 7px;
+      border-radius: 50%; background: var(--red); border: 1.5px solid #000;
+    }
+
+    main { max-width: 520px; margin: 0 auto; padding: 10px 16px 24px; }
+
+    .pane { display: none; animation: paneIn 0.18s ease-out; }
+    .pane.active { display: block; }
+    @keyframes paneIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .large-title { font-size: 32px; font-weight: 700; letter-spacing: -0.7px; margin: 2px 0 4px; line-height: 1.15; }
+    .section-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-tertiary); margin: 20px 4px 8px; }
+    .meta-line { font-size: 13px; color: var(--text-secondary); margin: 0; }
+
+    .surface { background: var(--card); border: 1px solid var(--separator); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 12px; }
+    .surface-tight { padding: 13px 14px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .row-start { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+    .cd-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .cd-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.2px; }
+    .cd-date { font-size: 12px; color: var(--accent); font-weight: 600; }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .cd-cell { background: var(--bg-secondary); border: 1px solid var(--separator); border-radius: 12px; padding: 12px 4px 10px; text-align: center; }
+    .cd-num { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; line-height: 1; color: var(--text); }
+    .cd-unit { font-size: 11px; color: var(--text-tertiary); margin-top: 5px; font-weight: 500; }
+
+    .home-hero { padding: 6px 0 18px; }
+    .streak-line { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--amber); margin-bottom: 6px; }
+    .hero-actions { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 44px; padding: 0 18px; border-radius: 12px;
+      font-size: 14.5px; font-weight: 600; letter-spacing: -0.1px;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); opacity: 0.88; }
+    .btn-primary { background: var(--text); color: #000000; }
+    .btn-accent { background: var(--accent-solid); color: #ffffff; }
+    .btn-secondary { background: var(--card-elevated); color: var(--text); border: 1px solid var(--separator); }
+    .btn-ghost-danger { background: var(--red-soft); color: var(--red); border: 1px solid rgba(255, 69, 58, 0.22); }
+    .btn-icon { width: 44px; padding: 0; }
+    .btn-sm { height: 32px; padding: 0 12px; border-radius: 9px; font-size: 12.5px; }
+    .btn-xs { height: 26px; padding: 0 8px; border-radius: 7px; font-size: 11.5px; }
+    .btn-block { width: 100%; }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px;
+      border-radius: 6px; font-size: 11px; font-weight: 600;
+      background: var(--card-elevated); color: var(--text-secondary); white-space: nowrap;
+    }
+    .tag-accent { background: var(--accent-soft); color: var(--accent); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+    .tag-red { background: var(--red-soft); color: var(--red); }
+    .tag-green { background: var(--green-soft); color: var(--green); }
+
+    .list-group { background: var(--card); border: 1px solid var(--separator); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 12px; }
+    .list-row {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 13px 16px; text-align: left;
+      border-bottom: 1px solid var(--separator); transition: background 0.12s;
+    }
+    .list-row:last-child { border-bottom: none; }
+    .list-row:active { background: var(--card-press); }
+    .list-title { font-size: 15px; font-weight: 500; color: var(--text); }
+    .list-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
+    .row-icon {
+      width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center;
+      background: var(--card-elevated); color: var(--text-secondary); flex-shrink: 0;
+    }
+    .chevron { color: var(--text-tertiary); display: flex; }
+
+    .feature-card {
+      background: linear-gradient(180deg, var(--card-elevated) 0%, var(--card) 100%);
+      border: 1px solid var(--accent-border); border-radius: var(--radius-lg);
+      padding: 16px; margin-bottom: 12px;
+    }
+
+    .segmented { display: flex; background: var(--card); border: 1px solid var(--separator); border-radius: 11px; padding: 3px; margin-bottom: 14px; }
+    .segmented-sm { margin-bottom: 0; padding: 2px; border-radius: 9px; background: var(--bg-secondary); }
+    .segmented button { flex: 1; height: 32px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--text-secondary); transition: background 0.15s, color 0.15s; }
+    .segmented-sm button { height: 26px; font-size: 11.5px; padding: 0 8px; border-radius: 7px; }
+    .segmented button.active { background: var(--card-press); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+
+    .chart-box { height: 132px; margin-top: 12px; position: relative; }
+    .chart-empty { height: 100%; border: 1px dashed var(--separator-strong); border-radius: 12px; display: grid; place-items: center; color: var(--text-tertiary); font-size: 13px; }
+
+    .focus-dock {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: calc(var(--tab-h) + 10px + var(--safe-b)); z-index: 25;
+      height: 44px; padding: 0 20px; border-radius: 999px;
+      background: rgba(28, 28, 31, 0.88);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid var(--separator-strong);
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13.5px; font-weight: 600; color: var(--text);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+    }
+    .focus-dock .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .focus-dock.running .dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    .fab {
+      position: fixed; right: 16px; bottom: calc(var(--tab-h) + 10px + var(--safe-b));
+      z-index: 26; width: 44px; height: 44px; border-radius: 50%;
+      background: var(--text); color: #000; display: none; place-items: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    .fab.show { display: grid; }
+
+    .tabbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      height: calc(var(--tab-h) + var(--safe-b)); padding-bottom: var(--safe-b);
+      background: rgba(10, 10, 12, 0.88);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-top: 1px solid var(--separator);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+    }
+    .tabbar button {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; font-size: 10.5px; font-weight: 500; color: var(--text-tertiary);
+    }
+    .tabbar button.active { color: var(--text); }
+    .tabbar button.active svg.ico { stroke: var(--accent); }
+
+    .empty-state { text-align: center; padding: 48px 20px; border: 1px dashed var(--separator-strong); border-radius: var(--radius-lg); color: var(--text-secondary); }
+    .empty-state .empty-ico {
+      width: 44px; height: 44px; margin: 0 auto 12px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--separator);
+      display: grid; place-items: center; color: var(--text-tertiary);
+    }
+
+    .cal-row { display: grid; grid-template-columns: 48px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--separator); }
+    .cal-row:last-child { border-bottom: none; }
+    .cal-date { text-align: center; padding: 4px 0; border-radius: 10px; }
+    .cal-date.today { background: var(--accent-soft); color: var(--accent); }
+    .cal-wd { font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; }
+    .cal-date.today .cal-wd { color: var(--accent); }
+    .cal-num { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .task-card {
+      background: var(--card); border: 1px solid var(--separator);
+      border-left: 2.5px solid var(--accent); border-radius: 11px;
+      padding: 10px 10px 10px 12px; margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .task-card.done { opacity: 0.55; border-left-color: var(--green); }
+    .task-card.done .task-title { text-decoration: line-through; }
+    .task-title { font-size: 13.5px; font-weight: 500; }
+    .task-time { font-size: 11.5px; color: var(--text-tertiary); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .icon-del { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: var(--text-tertiary); flex-shrink: 0; }
+    .icon-del:active { background: var(--red-soft); color: var(--red); }
+
+    .check { width: 20px; height: 20px; min-width: 20px; border-radius: 50%; border: 1.5px solid var(--text-tertiary); display: grid; place-items: center; color: #000; }
+    .check.on { background: var(--green); border-color: var(--green); }
+
+    .prog-row { display: grid; grid-template-columns: 82px 1fr 42px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12.5px; }
+    .prog-row:last-child { margin-bottom: 0; }
+    .prog-track { height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; display: flex; }
+    .prog-done { background: var(--accent); height: 100%; }
+    .prog-wip { background: var(--text-tertiary); height: 100%; }
+    .prog-stat { text-align: right; color: var(--text-tertiary); font-variant-numeric: tabular-nums; font-size: 12px; }
+
+    .subj-code {
+      width: 34px; height: 34px; min-width: 34px; border-radius: 9px;
+      display: grid; place-items: center; font-size: 12px; font-weight: 700;
+      letter-spacing: -0.3px; background: var(--card-elevated);
+      border: 1px solid var(--separator); color: var(--text);
+    }
+    .topic-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--separator); }
+
+    .profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--separator); text-align: center; }
+    .stat-num { font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.4px; }
+    .stat-lbl { font-size: 11.5px; color: var(--text-tertiary); margin-top: 2px; }
+
+    .badge-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .badge-cell { background: var(--bg-secondary); border: 1px solid var(--separator); border-radius: 12px; padding: 10px 4px; text-align: center; }
+    .badge-cell.earned { border-color: var(--accent-border); background: var(--accent-soft); }
+    .badge-cell .b-name { font-size: 11.5px; font-weight: 600; margin-top: 6px; }
+    .badge-cell .b-val { font-size: 10.5px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+
+    .flip-wrap {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 24px 12px; background: var(--bg); border: 1px solid var(--separator);
+      border-radius: 16px; margin: 12px 0 16px;
+    }
+    .flip-digit {
+      width: 48px; height: 68px; border-radius: 12px;
+      background: var(--card-elevated); border: 1px solid var(--separator-strong);
+      display: grid; place-items: center; font-size: 38px; font-weight: 700;
+      font-variant-numeric: tabular-nums; letter-spacing: -1px;
+    }
+
+    .modal {
+      position: fixed; inset: 0; z-index: 60; display: none;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      align-items: flex-end; justify-content: center;
+    }
+    .modal.open { display: flex; }
+    .sheet {
+      width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto;
+      background: var(--bg-secondary); border-top-left-radius: 22px; border-top-right-radius: 22px;
+      border-top: 1px solid var(--separator-strong);
+      padding: 10px 18px calc(24px + var(--safe-b));
+      animation: sheetUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sheet-full { height: 100vh; max-height: 100vh; border-radius: 0; border: none; padding-top: 14px; }
+    @keyframes sheetUp { from { transform: translateY(28px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
+    .grabber { width: 36px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); margin: 0 auto 12px; }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .sheet-head h2 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.2px; }
+    .text-btn { font-size: 14.5px; font-weight: 500; color: var(--accent); padding: 4px 2px; }
+    .text-btn.muted { color: var(--text-secondary); }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+    .input { width: 100%; height: 44px; background: var(--card); border: 1px solid var(--separator-strong); border-radius: 12px; padding: 0 13px; font-size: 15px; outline: none; }
+    .input:focus { border-color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); margin: 6px 0; }
+
+    .wiz-steps { display: flex; gap: 4px; flex: 1; margin: 0 16px; }
+    .wiz-bar { flex: 1; height: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); }
+    .wiz-bar.done { background: var(--accent); }
+    .wiz-opt {
+      width: 100%; background: var(--card); border: 1px solid var(--separator);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      text-align: left; transition: border-color 0.15s, background 0.15s;
+    }
+    .wiz-opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+    .wiz-radio { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--text-tertiary); display: grid; place-items: center; flex-shrink: 0; }
+    .wiz-opt.sel .wiz-radio { border-color: var(--accent); background: var(--accent); }
+
+    .yb-row { display: grid; grid-template-columns: 1fr 34px 34px; gap: 8px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--separator); }
+    .yb-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--separator-strong); font-size: 12px; font-weight: 700; color: var(--text-secondary); display: grid; place-items: center; }
+    .yb-btn.y-on { background: var(--red); border-color: var(--red); color: #fff; }
+    .yb-btn.b-on { background: var(--amber); border-color: var(--amber); color: #000; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .toast {
+      position: fixed; top: 62px; left: 50%; transform: translateX(-50%);
+      background: var(--card-elevated); color: var(--text);
+      border: 1px solid var(--separator-strong); padding: 9px 16px;
+      border-radius: 999px; font-size: 13px; font-weight: 500;
+      z-index: 99; display: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+
+    .flashcard {
+      background: var(--card-elevated); border: 1px solid var(--accent-border);
+      border-radius: 16px; padding: 28px 18px; text-align: center;
+      min-height: 150px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; cursor: pointer;
+      transition: transform 0.15s, background 0.15s; margin-bottom: 12px;
+    }
+    .flashcard:active { transform: scale(0.98); }
+    .flashcard.flipped { background: var(--accent-soft); }
+    .chat-box { display: flex; flex-direction: column; gap: 10px; max-height: 46vh; overflow-y: auto; padding: 4px 2px 12px; }
+    .chat-msg { padding: 10px 13px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; max-width: 88%; }
+    .chat-msg.ai { background: var(--card); border: 1px solid var(--separator); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .chat-msg.user { background: var(--accent-solid); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .q-thumb { width: 100%; max-height: 160px; object-fit: cover; border-radius: 10px; margin-top: 8px; border: 1px solid var(--separator); }
+    .report-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .report-stat { background: var(--bg-secondary); border: 1px solid var(--separator); border-radius: 12px; padding: 12px; text-align: center; }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-group">
+    <button class="nav-icon-btn" onclick="openFocusModal()" aria-label="Sayaç">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+    </button>
+    <button class="nav-icon-btn" onclick="openSettingsModal()" aria-label="Ayarlar">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+  <span style="font-size:13px;font-weight:600;color:var(--text-secondary);letter-spacing:0.2px;" id="topLabel">YKS 2028</span>
+  <div class="topbar-group">
+    <button class="nav-icon-btn" onclick="openNotifModal()" aria-label="Bildirimler">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="notif-dot" id="notifDot"></span>
+    </button>
+    <button class="nav-icon-btn" onclick="openTaskModal()" aria-label="Görev Ekle">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- 1. ANA SAYFA -->
+  <section id="tab-home" class="pane active">
+    <div class="home-hero">
+      <div class="streak-line" id="homeStreak">
+        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        <span>0 gün seri</span>
+      </div>
+      <h1 class="large-title" id="homeGreeting">Merhaba, Fatih</h1>
+      <p class="meta-line" id="homeSummary">Bugün için planlanmış görev yok.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="openFocusModal()">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 4l15 8-15 8z"/></svg>
+          Sayacı başlat
+        </button>
+        <button class="btn btn-secondary btn-icon" onclick="switchTab('calendar')" aria-label="Takvim">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="surface">
+      <div class="cd-header">
+        <span class="cd-label">YKS 2028 · Maarif Müfredatı</span>
+        <span class="cd-date">17 Haz 2028</span>
+      </div>
+      <div class="cd-grid">
+        <div class="cd-cell"><div class="cd-num" id="cdD">—</div><div class="cd-unit">gün</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdH">—</div><div class="cd-unit">saat</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdM">—</div><div class="cd-unit">dakika</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdS">—</div><div class="cd-unit">saniye</div></div>
+      </div>
+    </div>
+
+    <!-- Haftalık Hedef Barı -->
+    <div class="surface surface-tight" id="weeklyGoalCard">
+      <div class="row" style="margin-bottom:8px;">
+        <span style="font-size:13.5px;font-weight:600;">Haftalık Hedef</span>
+        <span class="meta-line" style="font-size:12px;" id="wgText">0 / 15 saat</span>
+      </div>
+      <div class="prog-track" style="height:8px;"><div class="prog-done" id="wgBar" style="width:0%;"></div></div>
+    </div>
+
+    <div class="feature-card">
+      <div class="row">
+        <span class="tag tag-accent">Program Sihirbazı</span>
+        <span class="meta-line" style="font-size:12px;">Maarif 2028</span>
+      </div>
+      <h2 style="margin:10px 0 4px;font-size:18px;font-weight:600;letter-spacing:-0.3px;">Sana özel çalışma programı</h2>
+      <p class="meta-line" style="margin-bottom:14px;">Deneme yanlışların, seviyen ve günlük çalışma saatine göre 7 günlük plan.</p>
+      <button class="btn btn-accent btn-block" style="justify-content:space-between;" onclick="openWizard()">
+        <span>Programını kur</span>
+        <svg class="ico-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <div class="surface" id="trendWarnCard" style="display:none;border-color:rgba(255,69,58,0.35);">
+      <div class="row">
+        <div>
+          <span class="tag tag-red">Net Düşüş Uyarısı</span>
+          <div style="font-size:14.5px;font-weight:600;margin-top:8px;" id="trendWarnTitle"></div>
+          <div class="meta-line" id="trendWarnText" style="font-size:12.5px;margin-top:2px;"></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="openAiCoachModal()">AI Koç</button>
+      </div>
+    </div>
+
+    <div class="surface" id="unmappedCard" style="display:none;border-color:rgba(255,159,10,0.3);">
+      <div class="row">
+        <div>
+          <span class="tag tag-amber">Eksik Analiz</span>
+          <div style="font-size:14.5px;font-weight:600;margin-top:8px;">Konuları eşleştirilmemiş deneme</div>
+          <div class="meta-line" id="unmappedText" style="font-size:12.5px;margin-top:2px;"></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="markUnmappedDone()">Tamamla</button>
+      </div>
+    </div>
+
+    <div class="surface">
+      <div class="row">
+        <div>
+          <div style="font-size:15px;font-weight:600;">Net Gelişimi</div>
+          <div class="meta-line" id="chartSub" style="font-size:12.5px;">Henüz deneme eklenmedi</div>
+        </div>
+        <span class="tag" id="chartAvg">Ort: —</span>
+      </div>
+      <div class="segmented segmented-sm mt-8" id="chartFilterSeg">
+        <button class="active" onclick="setChartFilter('TYT', this)">TYT</button>
+        <button onclick="setChartFilter('AYT', this)">AYT</button>
+        <button onclick="setChartFilter('YDT', this)">YDT</button>
+        <button onclick="setChartFilter('Tümü', this)">Tümü</button>
+      </div>
+      <select id="chartSubjSelect" class="input" style="height:34px;font-size:12.5px;margin-top:8px;" onchange="renderHome()">
+        <option value="ALL">Tüm Dersler (Toplam Net)</option>
+        <option value="Türkçe">Türkçe</option>
+        <option value="Matematik">Matematik</option>
+        <option value="Geometri">Geometri</option>
+        <option value="Fizik">Fizik</option>
+        <option value="Kimya">Kimya</option>
+        <option value="Biyoloji">Biyoloji</option>
+      </select>
+      <div class="chart-box" id="netChart"></div>
+    </div>
+
+    <div class="section-label">Hızlı Erişim</div>
+    <div class="list-group">
+      <button class="list-row" onclick="openExamModal()">
+        <div class="row-start">
+          <div class="row-icon">
+            <svg class="ico-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          </div>
+          <div>
+            <div class="list-title" id="coachTitle">Deneme ekle</div>
+            <div class="list-sub" id="coachDesc">Nerede olduğunu ölçmek için ilk kaydını oluştur</div>
+          </div>
+        </div>
+        <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </button>
+
+      <button class="list-row" onclick="switchTab('topics')">
+        <div class="row-start">
+          <div class="row-icon">
+            <svg class="ico-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div>
+            <div class="list-title">Hiç çalışılmayan konular</div>
+            <div class="list-sub" id="untouchedSub">Henüz başlanmamış Maarif konuları</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="tag" id="untouchedCount">0</span>
+          <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+        </div>
+      </button>
+
+      <button class="list-row" onclick="openFocusModal()">
+        <div class="row-start">
+          <div class="row-icon">
+            <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div>
+            <div class="list-title">Çalışma oturumu kaydet</div>
+            <div class="list-sub">Sayaç veya kronometre ile odaklanma</div>
+          </div>
+        </div>
+        <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </button>
+
+      <button class="list-row" onclick="openAiCoachModal()">
+        <div class="row-start">
+          <div class="row-icon" style="color:var(--accent);">
+            <svg class="ico-sm" viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v2h1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-1v2a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-2H7a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/></svg>
+          </div>
+          <div>
+            <div class="list-title">AI Koç & Akıllı Analiz</div>
+            <div class="list-sub">Denemelerine ve eksiklerine göre anlık öneri</div>
+          </div>
+        </div>
+        <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </button>
+
+      <button class="list-row" onclick="openCalcModal()">
+        <div class="row-start">
+          <div class="row-icon">
+            <svg class="ico-sm" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg>
+          </div>
+          <div>
+            <div class="list-title">Tahmini Puan & Sıralama</div>
+            <div class="list-sub">TYT/AYT netlerine göre Sayısal sıralama tahmini</div>
+          </div>
+        </div>
+        <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </button>
+
+      <button class="list-row" onclick="openFlashModal()">
+        <div class="row-start">
+          <div class="row-icon">
+            <svg class="ico-sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+          </div>
+          <div>
+            <div class="list-title">Formül & Not Kartları (Flashcard)</div>
+            <div class="list-sub">Hızlı tekrar kartları ekle ve çalış</div>
+          </div>
+        </div>
+        <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </button>
+
+      <button class="list-row" onclick="openSolverModal()">
+        <div class="row-start">
+          <div class="row-icon">
+            <svg class="ico-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <div>
+            <div class="list-title">Soru Çözüm Arşivi</div>
+            <div class="list-sub">Yapamadığın soruyu fotoğrafla veya notla kaydet</div>
+          </div>
+        </div>
+        <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </button>
+
+      <button class="list-row" onclick="openReportModal()">
+        <div class="row-start">
+          <div class="row-icon">
+            <svg class="ico-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          </div>
+          <div>
+            <div class="list-title">Haftalık Karne & Rapor</div>
+            <div class="list-sub">Soru/süre özeti ve CSV/Yazdırılabilir çıktı</div>
+          </div>
+        </div>
+        <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. DENEMELERİM -->
+  <section id="tab-exams" class="pane">
+    <h1 class="large-title" style="margin-bottom:14px;">Denemelerim</h1>
+    <div class="segmented" id="exFilterSeg">
+      <button class="active" onclick="setExFilter('TYT', this)">TYT</button>
+      <button onclick="setExFilter('AYT', this)">AYT</button>
+      <button onclick="setExFilter('YDT', this)">YDT</button>
+      <button onclick="setExFilter('Branş', this)">Branş</button>
+    </div>
+    <div id="examListWrap"></div>
+  </section>
+
+  <!-- 3. TAKVİMİM -->
+  <section id="tab-calendar" class="pane">
+    <div class="row" style="margin-bottom:12px;">
+      <div>
+        <div class="meta-line" style="font-size:12px;text-transform:uppercase;letter-spacing:0.4px;">Takvimim</div>
+        <h1 class="large-title" style="font-size:26px;margin:0;" id="calMonthTitle">Aralık 2026</h1>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="renderCalendar()">Bugün</button>
+    </div>
+    <div class="surface" style="padding:4px 14px;" id="calTimeline"></div>
+  </section>
+
+  <!-- 4. KONU TAKİBİ -->
+  <section id="tab-topics" class="pane">
+    <div class="row" style="margin-bottom:12px;">
+      <h1 class="large-title" style="margin:0;">Konular</h1>
+      <button class="btn btn-secondary btn-sm" onclick="openResourcesModal()">
+        <svg class="ico-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Kaynaklar (<span id="resBadge">0</span>)
+      </button>
+    </div>
+    <div class="segmented">
+      <button class="active" id="curMaarif" onclick="setCurriculum('Maarif')">Maarif 2028</button>
+      <button id="curYks" onclick="setCurriculum('YKS')">Klasik YKS</button>
+    </div>
+    <div class="segmented" id="topicExamSeg">
+      <button class="active" onclick="setTopicExam('TYT', this)">TYT</button>
+      <button onclick="setTopicExam('AYT', this)">AYT</button>
+      <button onclick="setTopicExam('YDT', this)">YDT</button>
+    </div>
+    <div class="surface" id="topicOverviewCard"></div>
+    <div id="topicSubjectCards"></div>
+  </section>
+
+  <!-- 5. PROFİL -->
+  <section id="tab-profile" class="pane">
+    <h1 class="large-title" style="margin-bottom:14px;">Profil</h1>
+    <div class="surface">
+      <div class="row">
+        <div class="row-start">
+          <div style="width:48px;height:48px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent);display:grid;place-items:center;font-size:18px;font-weight:700;" id="profInitial">F</div>
+          <div>
+            <div style="font-size:19px;font-weight:700;letter-spacing:-0.3px;" id="profName">Fatih</div>
+            <div class="meta-line" style="font-size:13px;" id="profClass">11. Sınıf · Sayısal</div>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="openGoalModal()">Düzenle</button>
+      </div>
+      <div class="profile-stats">
+        <div><div class="stat-num" id="pStreak">0</div><div class="stat-lbl">gün seri</div></div>
+        <div><div class="stat-num" id="pExams">0</div><div class="stat-lbl">deneme</div></div>
+        <div><div class="stat-num" id="pBest">—</div><div class="stat-lbl">en iyi net</div></div>
+      </div>
+    </div>
+
+    <div class="surface">
+      <div class="row">
+        <span style="font-size:14.5px;font-weight:600;">İlerleme Rozetleri</span>
+        <span class="meta-line" style="font-size:12px;" id="badgeCount">0 / 4</span>
+      </div>
+      <div class="badge-grid" id="badgesRow"></div>
+    </div>
+
+    <div class="section-label">Tercihler</div>
+    <div class="list-group">
+      <button class="list-row" onclick="openGoalModal()">
+        <div>
+          <div class="list-title">Hedeflerim</div>
+          <div class="list-sub" id="profGoalSub">Uçak Mühendisliği — İTÜ</div>
+        </div>
+        <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </button>
+      <button class="list-row" onclick="openSettingsModal()">
+        <div>
+          <div class="list-title">Görünüm ve Vurgu Rengi</div>
+          <div class="list-sub">Mor, Okyanus, Orman, Kehribar</div>
+        </div>
+        <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </button>
+      <button class="list-row" onclick="exportData()">
+        <div>
+          <div class="list-title">Verileri Dışa Aktar (JSON)</div>
+          <div class="list-sub">Yerel yedek dosyasını indir</div>
+        </div>
+        <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span>
+      </button>
+      <label class="list-row" style="cursor:pointer;">
+        <div>
+          <div class="list-title">Yedekten Geri Yükle</div>
+          <div class="list-sub">Daha önce alınan JSON dosyasını seç</div>
+        </div>
+        <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></span>
+        <input type="file" accept=".json" hidden onchange="importData(event)" />
+      </label>
+    </div>
+  </section>
+</main>
+
+<button class="focus-dock" id="focusDock" onclick="openFocusModal()">
+  <span class="dot"></span>
+  <span id="pillTimerText">Odaklan</span>
+</button>
+
+<button class="fab" id="mainFab" onclick="onFabClick()" aria-label="Ekle">
+  <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+
+<nav class="tabbar">
+  <button class="active" data-t="home" onclick="switchTab('home')">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+    <span>Özet</span>
+  </button>
+  <button data-t="exams" onclick="switchTab('exams')">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    <span>Denemeler</span>
+  </button>
+  <button data-t="calendar" onclick="switchTab('calendar')">
+    <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span>Takvim</span>
+  </button>
+  <button data-t="topics" onclick="switchTab('topics')">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>Konular</span>
+  </button>
+  <button data-t="profile" onclick="switchTab('profile')">
+    <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+    <span>Profil</span>
+  </button>
+</nav>
+
+<!-- MODAL: ODAKLAN -->
+<div class="modal" id="focusModal">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h2>Odaklan</h2>
+      <button class="text-btn" onclick="closeModal('focusModal')">Kapat</button>
+    </div>
+    <div class="segmented">
+      <button class="active" id="fmPom" onclick="setFocusMode('pom')">Sayaç</button>
+      <button id="fmStop" onclick="setFocusMode('stop')">Kronometre</button>
+    </div>
+    <div class="flip-wrap" id="flipClock"></div>
+    <div class="grid-4" id="pomBtns" style="margin-bottom:14px;">
+      <button class="btn btn-secondary btn-sm" onclick="setPomMin(15)">15 dk</button>
+      <button class="btn btn-secondary btn-sm" onclick="setPomMin(25)">25 dk</button>
+      <button class="btn btn-secondary btn-sm" onclick="setPomMin(45)">45 dk</button>
+      <button class="btn btn-secondary btn-sm" onclick="setPomMin(60)">60 dk</button>
+    </div>
+    <div class="field">
+      <label>Çalışılan Konu</label>
+      <input class="input" id="focusTopic" placeholder="Örn: Fonksiyonlar" />
+    </div>
+    <div class="grid-2">
+      <button class="btn btn-primary" id="timerStartBtn" onclick="toggleTimer()">Başlat</button>
+      <button class="btn btn-secondary" onclick="finishTimer()">Bitir & Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: YENİ DENEME -->
+<div class="modal" id="examModal">
+  <div class="sheet sheet-full" style="display:flex;flex-direction:column;">
+    <div class="sheet-head">
+      <button class="text-btn muted" onclick="closeModal('examModal')">Vazgeç</button>
+      <h2 id="exModalTitle">Yeni Deneme</h2>
+      <span style="width:52px;"></span>
+    </div>
+    <div class="wiz-steps" id="exDots" style="flex:0;margin:0 0 18px;"></div>
+    <div id="exStepBody" style="flex:1;overflow-y:auto;"></div>
+    <button class="btn btn-primary btn-block mt-12" id="exNextBtn" onclick="examNext()">Devam Et</button>
+  </div>
+</div>
+
+<!-- MODAL: PROGRAM SİHİRBAZI -->
+<div class="modal" id="wizardModal">
+  <div class="sheet sheet-full" style="display:flex;flex-direction:column;">
+    <div class="sheet-head">
+      <button class="text-btn muted" onclick="wizBack()">Geri</button>
+      <div class="wiz-steps" id="wizDots"></div>
+      <button class="text-btn muted" onclick="closeModal('wizardModal')">Kapat</button>
+    </div>
+    <div id="wizContent" style="flex:1;overflow-y:auto;"></div>
+    <button class="btn btn-primary btn-block mt-12" id="wizNextBtn" onclick="wizNext()">Devam</button>
+  </div>
+</div>
+
+<!-- MODAL: KAYNAKLARIM -->
+<div class="modal" id="resourcesModal">
+  <div class="sheet sheet-full" style="display:flex;flex-direction:column;">
+    <div class="sheet-head">
+      <button class="text-btn muted" onclick="closeModal('resourcesModal')">Kapat</button>
+      <h2>Kaynaklarım</h2>
+      <span style="width:44px;"></span>
+    </div>
+    <div class="surface">
+      <div class="field">
+        <label>Yayınevi</label>
+        <input class="input" id="resPubSearch" placeholder="Ara veya yaz..." list="pubList" />
+        <datalist id="pubList"></datalist>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Ders</label>
+          <select class="input" id="resSubj">
+            <option>Türkçe</option><option>Matematik</option><option>Geometri</option>
+            <option>Fizik</option><option>Kimya</option><option>Biyoloji</option>
+            <option>Tarih</option><option>Coğrafya</option><option>Felsefe</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Kitap Adı</label>
+          <input class="input" id="resName" placeholder="Soru Bankası" />
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="addResource()">Kaynağı Ekle</button>
+    </div>
+    <div id="resList" style="flex:1;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- MODAL: GÖREV EKLE -->
+<div class="modal" id="taskModal">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h2>Görev Ekle</h2>
+      <button class="text-btn muted" onclick="closeModal('taskModal')">İptal</button>
+    </div>
+    <div class="field"><label>Başlık</label><input class="input" id="tkTitle" placeholder="Örn: TYT Matematik — Problemler" /></div>
+    <div class="grid-2">
+      <div class="field"><label>Tarih</label><input type="date" class="input" id="tkDate" /></div>
+      <div class="field"><label>Saat</label><input type="time" class="input" id="tkTime" /></div>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="saveTask()">Takvime Ekle</button>
+  </div>
+</div>
+
+<!-- MODAL: HEDEFLER -->
+<div class="modal" id="goalModal">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h2>Profil ve Hedefler</h2>
+      <button class="text-btn muted" onclick="closeModal('goalModal')">Kapat</button>
+    </div>
+    <div class="field"><label>İsim</label><input class="input" id="gName" /></div>
+    <div class="field"><label>Hedef Bölüm / Üniversite</label><input class="input" id="gGoal" /></div>
+    <div class="grid-2">
+      <div class="field"><label>Hedef TYT Net</label><input type="number" class="input" id="gTyt" /></div>
+      <div class="field"><label>Hedef AYT Net</label><input type="number" class="input" id="gAyt" /></div>
+    </div>
+    <div class="field"><label>Haftalık Çalışma Hedefi (Saat)</label><input type="number" class="input" id="gWeekHours" /></div>
+    <button class="btn btn-primary btn-block" onclick="saveGoal()">Kaydet</button>
+  </div>
+</div>
+
+<!-- MODAL: AYARLAR -->
+<div class="modal" id="settingsModal">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h2>Görünüm ve Ayarlar</h2>
+      <button class="text-btn" onclick="closeModal('settingsModal')">Bitti</button>
+    </div>
+    <div class="field">
+      <label>Vurgu Rengi</label>
+      <div class="grid-4">
+        <button class="btn btn-secondary btn-sm" onclick="setTheme('night')" style="border-color:#a78bfa;">Mor</button>
+        <button class="btn btn-secondary btn-sm" onclick="setTheme('ocean')" style="border-color:#38bdf8;">Okyanus</button>
+        <button class="btn btn-secondary btn-sm" onclick="setTheme('forest')" style="border-color:#34d399;">Orman</button>
+        <button class="btn btn-secondary btn-sm" onclick="setTheme('amber')" style="border-color:#fbbf24;">Kehribar</button>
+      </div>
+    </div>
+    <div class="surface surface-tight mt-12">
+      <div class="row">
+        <div>
+          <div style="font-size:14px;font-weight:600;">Müfredat ve Alan</div>
+          <div class="meta-line" style="font-size:12px;">YKS 2028 · Maarif Müfredatı</div>
+        </div>
+        <span class="tag tag-accent">Sayısal</span>
+      </div>
+    </div>
+    <button class="btn btn-ghost-danger btn-block mt-12" onclick="resetAll()">Tüm Verileri Sıfırla</button>
+  </div>
+</div>
+
+<!-- MODAL: BİLDİRİMLER -->
+<div class="modal" id="notifModal">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h2>Bildirimler</h2>
+      <button class="text-btn" onclick="closeModal('notifModal')">Kapat</button>
+    </div>
+    <div class="list-group">
+      <button class="list-row" onclick="closeModal('notifModal');openWizard();">
+        <div>
+          <div class="list-title">Haftalık program hazır</div>
+          <div class="list-sub">Seviyene ve günlük saatine göre Maarif planı oluştur.</div>
+        </div>
+        <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </button>
+      <button class="list-row" onclick="closeModal('notifModal');openExamModal();">
+        <div>
+          <div class="list-title">Deneme analizi</div>
+          <div class="list-sub">Yanlış ve boşlarını konularla eşleştirip eksik haritanı gör.</div>
+        </div>
+        <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TAHMİNİ PUAN & SIRALAMA -->
+<div class="modal" id="calcModal">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h2>Tahmini Puan & Sıralama</h2>
+      <button class="text-btn muted" onclick="closeModal('calcModal')">Kapat</button>
+    </div>
+    <p class="meta-line" style="font-size:12.5px;margin-bottom:12px;">ÖSYM geçmiş yıl katsayılarıyla yaklaşık Sayısal (SAY) puan ve sıralama hesabıdır.</p>
+    <div class="grid-2">
+      <div class="field"><label>TYT Net (0-120)</label><input type="number" step="0.25" class="input" id="calcTyt" value="75" oninput="runCalc()"/></div>
+      <div class="field"><label>AYT SAY Net (0-80)</label><input type="number" step="0.25" class="input" id="calcAyt" value="45" oninput="runCalc()"/></div>
+    </div>
+    <div class="field"><label>OBP (Diploma Notu 50-100)</label><input type="number" step="0.1" class="input" id="calcObp" value="88" oninput="runCalc()"/></div>
+    <div class="surface" style="text-align:center;margin-top:8px;">
+      <div class="meta-line" style="font-size:12px;">Tahmini Yerleştirme Puanı</div>
+      <div style="font-size:36px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;" id="calcScoreOut">—</div>
+      <div style="font-size:14px;font-weight:600;margin-top:6px;" id="calcRankOut">Tahmini Sıralama: —</div>
+    </div>
+    <button class="btn btn-secondary btn-block" onclick="fillCalcFromLast()">Son Denemelerimden Doldur</button>
+  </div>
+</div>
+
+<!-- MODAL: FLASHCARD -->
+<div class="modal" id="flashModal">
+  <div class="sheet sheet-full" style="display:flex;flex-direction:column;">
+    <div class="sheet-head">
+      <button class="text-btn muted" onclick="closeModal('flashModal')">Kapat</button>
+      <h2>Formül & Not Kartları</h2>
+      <span style="width:44px;"></span>
+    </div>
+    <div id="flashPlayArea"></div>
+    <div class="surface mt-12">
+      <div class="field"><label>Soru / Formül Başlığı</label><input class="input" id="fcFront" placeholder="Örn: İvme formülü nedir?"/></div>
+      <div class="field"><label>Cevap / Açıklama</label><input class="input" id="fcBack" placeholder="Örn: a = Δv / Δt"/></div>
+      <button class="btn btn-primary btn-block" onclick="addFlashcard()">Kart Ekle</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: HAFTALIK KARNE & RAPOR -->
+<div class="modal" id="reportModal">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h2>Haftalık Karne</h2>
+      <button class="text-btn muted" onclick="closeModal('reportModal')">Kapat</button>
+    </div>
+    <div id="reportBody"></div>
+    <div class="grid-2 mt-12">
+      <button class="btn btn-primary" onclick="exportReportCSV()">Excel/CSV İndir</button>
+      <button class="btn btn-secondary" onclick="window.print()">Yazdır / PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SORU ÇÖZÜM ARŞİVİ -->
+<div class="modal" id="solverModal">
+  <div class="sheet sheet-full" style="display:flex;flex-direction:column;">
+    <div class="sheet-head">
+      <button class="text-btn muted" onclick="closeModal('solverModal')">Kapat</button>
+      <h2>Soru Çözüm Arşivi</h2>
+      <span style="width:44px;"></span>
+    </div>
+    <div class="surface">
+      <div class="grid-2">
+        <div class="field"><label>Ders</label>
+          <select class="input" id="svSubj"><option>Matematik</option><option>Geometri</option><option>Fizik</option><option>Kimya</option><option>Biyoloji</option><option>Türkçe</option></select>
+        </div>
+        <div class="field"><label>Durum</label>
+          <select class="input" id="svStatus"><option>Çözülemedi</option><option>Çözüldü</option></select>
+        </div>
+      </div>
+      <div class="field"><label>Konu (Zayıf Analizine Bağlanır)</label><input class="input" id="svTopic" placeholder="Örn: Türev, Optik, Paragraf"/></div>
+      <div class="field"><label>Soru Notu</label><input class="input" id="svNote" placeholder="Örn: Maksimum-minimum soru tipi"/></div>
+      <div class="field"><label>Fotoğraf (Otomatik Sıkıştırılır)</label><input type="file" accept="image/*" class="input" style="padding-top:9px;" id="svFile"/></div>
+      <button class="btn btn-primary btn-block" onclick="addQuestionPhoto()">Soruyu Kaydet</button>
+    </div>
+    <div id="solverList" style="flex:1;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- MODAL: AI KOÇ -->
+<div class="modal" id="aiCoachModal">
+  <div class="sheet sheet-full" style="display:flex;flex-direction:column;">
+    <div class="sheet-head">
+      <button class="text-btn muted" onclick="closeModal('aiCoachModal')">Kapat</button>
+      <h2>AI Koç</h2>
+      <span class="tag tag-accent">Çevrimdışı Analiz</span>
+    </div>
+    <div class="chat-box" id="aiChatBox" style="flex:1;"></div>
+    <div style="display:flex;gap:8px;margin-top:8px;">
+      <input class="input" id="aiInput" placeholder="Örn: Netlerim neden düştü? / Ne çalışayım?" onkeydown="if(event.key==='Enter')sendAiMsg()"/>
+      <button class="btn btn-accent" onclick="sendAiMsg()">Sor</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+      <button class="btn btn-secondary btn-xs" onclick="quickAi('Deneme analizimi yap')">Deneme analizim</button>
+      <button class="btn btn-secondary btn-xs" onclick="quickAi('Bugün ne çalışmalıyım?')">Bugün ne çalışayım?</button>
+      <button class="btn btn-secondary btn-xs" onclick="quickAi('Zayıf konularım neler?')">Zayıf konularım</button>
+      <button class="btn btn-ghost-danger btn-xs" onclick="clearAiChat()">Temizle</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PUBLISHERS = [
+  "345 Yayınları","3D Yayınları","4K Yayınları","Acil Yayınları","Apotemi Yayınları",
+  "Aydın Yayınları","Barış Yayınları","Benim Hocam","Bilfen","Bilgi Sarmal",
+  "Biyotik","Hız Yayınları","Orijinal Yayınları","Palme Yayınevi","Çap Yayınları","Karekök","Miray"
+];
+
+const SUBJECT_CODE = {
+  "Türkçe": "TR", "Tarih": "TA", "Coğrafya": "CO", "Felsefe": "FE",
+  "Din Kültürü": "DK", "Matematik": "MA", "Geometri": "GE",
+  "Fizik": "Fİ", "Kimya": "Kİ", "Biyoloji": "Bİ", "İngilizce": "EN"
+};
+
+const SYLLABUS_SETS = {
+  Maarif: {
+    TYT: {
+      "Türkçe": ["Sözcükte Anlam","Cümlede Anlam","Paragraf Yapısı ve Anlamı","Ses Bilgisi","Yazım Kuralları","Noktalama İşaretleri","Sözcükte Yapı","İsimler","Zamirler","Sıfatlar","Zarflar","Edat-Bağlaç-Ünlem","Fiilde Anlam","Ek Fiil","Fiilimsi","Cümlenin Ögeleri"],
+      "Tarih": ["Tarih ve Zaman","İnsanlığın İlk Dönemleri","Orta Çağ'da Dünya","Türk Dünyası","İslam Medeniyeti","Beylikten Devlete Osmanlı","Milli Mücadele"],
+      "Coğrafya": ["Doğa ve İnsan","Dünya'nın Şekli ve Hareketleri","Harita Bilgisi","İklim Bilgisi","İç ve Dış Kuvvetler","Nüfus ve Yerleşme","Doğal Afetler"],
+      "Felsefe": ["Felsefeyi Tanıma","Bilgi Felsefesi","Varlık Felsefesi","Ahlak Felsefesi","Sanat ve Din Felsefesi"],
+      "Din Kültürü": ["Bilgi ve İnanç","Din ve İslam","İbadetler","Hz. Muhammed ve Gençlik"],
+      "Matematik": ["Temel Kavramlar","Sayı Kümeleri & Cebirsel İfadeler","Bölünebilme & EBOB-EKOK","Rasyonel Sayılar","Basit Eşitsizlikler","Mutlak Değer","Üslü & Köklü Sayılar","Çarpanlara Ayırma","Oran-Orantı","Problemler","Kümeler & Mantık","Fonksiyonlar (Maarif)","Veri, Olasılık & Algoritma"],
+      "Geometri": ["Doğruda ve Üçgende Açılar","Özel Üçgenler","Eşlik ve Benzerlik","Çokgenler","Kare & Yamuk","Çemberde Açı & Uzunluk","Dairede Çevre ve Alan","Katı Cisimler"],
+      "Fizik": ["Fizik Bilimi ve Kariyer Keşfi","Kuvvet ve Hareket","İş, Güç ve Enerji","Basınç ve Kaldırma Kuvveti","Isı ve Sıcaklık","Elektrik ve Manyetizma","Dalgalar","Optik"],
+      "Kimya": ["Kimya Bilimi & Etkileşim","Atom ve Periyodik Tablo","Kimyasal Türler","Maddenin Halleri","Mol Kavramı","Kimyasal Hesaplamalar","Karışımlar","Asit, Baz ve Tuz"],
+      "Biyoloji": ["Canlıların Ortak Özellikleri","Canlıların Temel Bileşenleri","Hücre ve Organeller","Sınıflandırma","Hücre Bölünmeleri","Kalıtım","Ekosistem Ekolojisi"]
+    },
+    AYT: {
+      "Matematik": ["Polinomlar","İkinci Derece Denklemler","Parabol","Eşitsizlik Sistemleri","Trigonometri","Logaritma","Diziler","Limit ve Süreklilik","Türev","İntegral"],
+      "Geometri": ["Noktanın Analitiği","Doğrunun Analitiği","Dönüşüm Geometrisi","Çemberin Analitiği","Prizmalar & Küp"],
+      "Fizik": ["Vektörler","Bağıl Hareket","Newton'un Hareket Yasaları","Atışlar","Momentum","Tork ve Denge","Elektrik Alan","Manyetik Alan","Çembersel Hareket","Harmonik Hareket","Modern Fizik"],
+      "Kimya": ["Modern Atom Teorisi","Gazlar","Sıvı Çözeltiler","Kimyasal Enerji & Hız","Kimyasal Denge","Asit-Baz Dengesi","Elektrokimya","Organik Kimya"],
+      "Biyoloji": ["İnsan Fizyolojisi","Komünite ve Popülasyon","Genden Proteine","Enerji Dönüşümleri","Bitki Biyolojisi"]
+    },
+    YDT: {
+      "İngilizce": ["Tenses","Modals","Passive Voice","Relative Clauses","Conditionals","Reading Comprehension","Cloze Test","Sentence Completion"]
+    }
+  },
+  YKS: {
+    TYT: {
+      "Türkçe": ["Sözcükte Anlam","Cümlede Anlam","Paragraf","Ses Bilgisi","Yazım Kuralları","Noktalama İşaretleri","Sözcükte Yapı","Sözcük Türleri","Fiiller","Cümlenin Ögeleri","Cümle Türleri","Anlatım Bozuklukları"],
+      "Tarih": ["Tarih ve Zaman","İlk Çağ Uygarlıkları","İslam Tarihi","Türk-İslam Devletleri","Osmanlı Tarihi","İnkılap Tarihi"],
+      "Coğrafya": ["Doğa ve İnsan","Dünya'nın Şekli","Harita Bilgisi","İklim","İç ve Dış Kuvvetler","Nüfus","Ekonomik Faaliyetler","Doğal Afetler"],
+      "Felsefe": ["Felsefeye Giriş","Bilgi","Varlık","Ahlak","Sanat","Din","Siyaset","Bilim Felsefesi"],
+      "Din Kültürü": ["İnanç","İbadet","Hz. Muhammed","Vahiy ve Akıl","Ahlaki Değerler"],
+      "Matematik": ["Temel Kavramlar","Sayı Basamakları","Bölme-Bölünebilme","EBOB-EKOK","Rasyonel Sayılar","Basit Eşitsizlikler","Mutlak Değer","Üslü Sayılar","Köklü Sayılar","Çarpanlara Ayırma","Oran-Orantı","Denklem Çözme","Problemler","Kümeler","Fonksiyonlar","Permütasyon-Kombinasyon-Olasılık","İstatistik"],
+      "Geometri": ["Açılar","Üçgenler","Çokgenler","Dörtgenler","Çember ve Daire","Katı Cisimler"],
+      "Fizik": ["Fizik Bilimine Giriş","Madde ve Özellikleri","Hareket ve Kuvvet","Enerji","Isı ve Sıcaklık","Elektrostatik","Elektrik ve Manyetizma","Basınç ve Kaldırma","Dalgalar","Optik"],
+      "Kimya": ["Kimya Bilimi","Atom ve Periyodik Sistem","Kimyasal Türler Arası Etkileşimler","Maddenin Halleri","Kimyanın Temel Kanunları","Karışımlar","Asitler, Bazlar ve Tuzlar","Kimya Her Yerde"],
+      "Biyoloji": ["Yaşam Bilimi Biyoloji","Hücre","Canlılar Dünyası","Hücre Bölünmeleri","Kalıtım","Ekosistem"]
+    },
+    AYT: {
+      "Matematik": ["Fonksiyonlar","Polinomlar","2. Derece Denklemler","Parabol","Eşitsizlikler","Trigonometri","Logaritma","Diziler","Limit","Türev","İntegral"],
+      "Geometri": ["Analitik Geometri","Dönüşümler","Çemberin Analitiği","Katı Cisimler"],
+      "Fizik": ["Vektörler","Bağıl Hareket","Newton Yasaları","Atışlar","İtme ve Momentum","Tork ve Denge","Elektrik ve Manyetizma","Çembersel Hareket","Basit Harmonik Hareket","Dalga Mekaniği","Atom Fiziği","Modern Fizik"],
+      "Kimya": ["Modern Atom Teorisi","Gazlar","Sıvı Çözeltiler","Tepkimelerde Enerji","Hız","Denge","Asit-Baz Dengesi","Çözünürlük Dengesi","Elektrokimya","Karbon Kimyası","Organik Bileşikler"],
+      "Biyoloji": ["Sinir ve Endokrin Sistem","Duyu Organları","Destek ve Hareket","Sindirim","Dolaşım","Solunum","Üriner Sistem","Üreme","Komünite ve Popülasyon","Genden Proteine","Canlılarda Enerji Dönüşümleri","Bitki Biyolojisi"]
+    },
+    YDT: {
+      "İngilizce": ["Tenses","Modals","Passive Voice","Relative Clauses","Conditionals","Noun Clauses","Gerunds & Infinitives","Reading Comprehension","Cloze Test","Sentence Completion"]
+    }
+  }
+};
+
+const EXAM_SECTIONS = {
+  TYT: [{s:"Türkçe",q:40},{s:"Tarih",q:5},{s:"Coğrafya",q:5},{s:"Felsefe",q:5},{s:"Din Kültürü",q:5},{s:"Matematik",q:30},{s:"Geometri",q:10},{s:"Fizik",q:7},{s:"Kimya",q:7},{s:"Biyoloji",q:6}],
+  AYT: [{s:"Matematik",q:30},{s:"Geometri",q:10},{s:"Fizik",q:14},{s:"Kimya",q:13},{s:"Biyoloji",q:13}],
+  YDT: [{s:"İngilizce",q:80}]
+};
+
+const DEF = {
+  theme: "night",
+  curriculum: "Maarif",
+  profile: { name: "Fatih", cls: "11. Sınıf · Sayısal", goal: "Uçak Mühendisliği — İTÜ", targetTyt: 95, targetAyt: 65 },
+  weeklyGoal: { questions: 200, hours: 15 },
+  exams: [],
+  tasks: [],
+  topics: {},
+  resources: [],
+  activity: {},
+  sessions: [],
+  aiMessages: [],
+  flashcards: [
+    { id: 1, front: "F = m · a (Newton 2. Yasa)", back: "Net kuvvet, kütle ile ivmenin çarpımına eşittir." },
+    { id: 2, front: "sin²x + cos²x = ?", back: "1 (Temel Trigonometrik Özdeşlik)" }
+  ],
+  savedQuestions: []
+};
+
+function getSyllabus() { return SYLLABUS_SETS[state.curriculum] || SYLLABUS_SETS.Maarif; }
+
+function localISO(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+function todayISO() { return localISO(new Date()); }
+
+let state = loadState();
+let curTab = "home";
+let curExFilter = "TYT";
+let curChartFilter = "TYT";
+let curTopicExam = "TYT";
+
+let timerMode = "pom";
+let timerTargetMin = 25;
+let timerSec = 25 * 60;
+let timerRun = false;
+let timerInt = null;
+let timerStartAt = 0;
+let timerEndAt = 0;
+let timerElapsedBase = 0;
+
+function loadState() {
+  try {
+    const r = localStorage.getItem("gradius_maarif_2028_v2");
+    if (!r) return JSON.parse(JSON.stringify(DEF));
+    return { ...JSON.parse(JSON.stringify(DEF)), ...JSON.parse(r) };
+  } catch { return JSON.parse(JSON.stringify(DEF)); }
+}
+function saveState() {
+  try {
+    localStorage.setItem("gradius_maarif_2028_v2", JSON.stringify(state));
+  } catch {
+    toast("Depolama alanı doldu! Eski fotoğrafları temizle.");
+  }
+}
+function toast(m) {
+  const el = document.getElementById("toast");
+  el.textContent = m; el.style.display = "block";
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.style.display = "none", 2200);
+}
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+document.querySelectorAll(".modal").forEach(m => {
+  m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); });
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach(m => m.classList.remove("open"));
+});
+
+function switchTab(t) {
+  curTab = t;
+  document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+  document.getElementById("tab-" + t).classList.add("active");
+  document.querySelectorAll(".tabbar button").forEach(b => b.classList.toggle("active", b.dataset.t === t));
+  document.getElementById("mainFab").classList.toggle("show", t === "exams" || t === "calendar");
+  renderAll();
+}
+function onFabClick() {
+  if (curTab === "exams") openExamModal();
+  else if (curTab === "calendar") openTaskModal();
+}
+function setTheme(t) {
+  state.theme = t; saveState();
+  document.documentElement.setAttribute("data-theme", t === "night" ? "" : t);
+}
+
+function tickCD() {
+  const target = new Date("2028-06-17T10:15:00+03:00").getTime();
+  const diff = Math.max(0, target - Date.now());
+  document.getElementById("cdD").textContent = Math.floor(diff / 86400000);
+  document.getElementById("cdH").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+  document.getElementById("cdM").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+  document.getElementById("cdS").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+}
+setInterval(tickCD, 1000);
+
+function calcStreak() {
+  let s = 0; const d = new Date();
+  for (let i = 0; i < 365; i++) {
+    const k = localISO(d);
+    if ((state.activity[k] || 0) > 0 || state.tasks.some(t => t.date === k && t.done)) s++;
+    else if (i > 0) break;
+    d.setDate(d.getDate() - 1);
+  }
+  return s;
+}
+
+function setChartFilter(f, btn) {
+  curChartFilter = f;
+  btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderHome();
+}
+
+function renderHome() {
+  const st = calcStreak();
+  document.getElementById("homeStreak").querySelector("span").textContent = `${st} gün seri`;
+  document.getElementById("homeGreeting").textContent = `Merhaba, ${state.profile.name}`;
+  const todayTasks = state.tasks.filter(t => t.date === todayISO());
+  document.getElementById("homeSummary").textContent = todayTasks.length
+    ? `Bugün ${todayTasks.filter(t => t.done).length} / ${todayTasks.length} görev tamamlandı.`
+    : "Bugün için planlanmış görev yok.";
+
+  const syl = getSyllabus();
+  let untouched = 0;
+  ["TYT", "AYT"].forEach(ex => Object.entries(syl[ex]).forEach(([s, list]) => list.forEach(n => {
+    const o = state.topics[`${ex}|${s}|${n}`];
+    if (!o || (!o.done && !o.solved)) untouched++;
+  })));
+  document.getElementById("untouchedCount").textContent = untouched;
+  document.getElementById("untouchedSub").textContent = `Henüz başlanmamış ${state.curriculum === 'Maarif' ? 'Maarif' : 'Klasik YKS'} konuları`;
+
+  let weekMins = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    weekMins += state.activity[localISO(d)] || 0;
+  }
+  const targetHours = (state.weeklyGoal && state.weeklyGoal.hours) || 15;
+  const weekHours = (weekMins / 60).toFixed(1);
+  document.getElementById("wgText").textContent = `${weekHours} / ${targetHours} saat`;
+  document.getElementById("wgBar").style.width = `${Math.min(100, (weekMins / (targetHours * 60)) * 100)}%`;
+
+  const trendCard = document.getElementById("trendWarnCard");
+  const genTyt = state.exams.filter(e => e.type === "TYT" && e.scope !== "Branş Denemesi").slice(-3);
+  if (genTyt.length >= 2 && genTyt[genTyt.length - 1].totalNet < genTyt[genTyt.length - 2].totalNet - 3) {
+    const diff = (genTyt[genTyt.length - 2].totalNet - genTyt[genTyt.length - 1].totalNet).toFixed(1);
+    trendCard.style.display = "block";
+    document.getElementById("trendWarnTitle").textContent = `Son TYT denemesinde ${diff} net düşüş`;
+    document.getElementById("trendWarnText").textContent = "AI Koç ile hangi derslerin düştüğünü analiz edebilirsin.";
+  } else {
+    trendCard.style.display = "none";
+  }
+
+  const unmapped = state.exams.filter(e => !e.errorsMapped);
+  const uCard = document.getElementById("unmappedCard");
+  if (unmapped.length) {
+    uCard.style.display = "block";
+    document.getElementById("unmappedText").textContent = `${unmapped[unmapped.length - 1].date} · ${unmapped[unmapped.length - 1].totalNet.toFixed(2)} net`;
+  } else uCard.style.display = "none";
+
+  const chart = document.getElementById("netChart");
+  const subjFilter = document.getElementById("chartSubjSelect")?.value || "ALL";
+  const getVal = (e) => subjFilter === "ALL" ? e.totalNet : (e.parts?.[subjFilter]?.net ?? null);
+  const filtered = state.exams.filter(e => curChartFilter === "Tümü" ? true : (e.type === curChartFilter && e.scope !== "Branş Denemesi"));
+  const validFiltered = filtered.filter(e => getVal(e) !== null);
+
+  if (!validFiltered.length) {
+    document.getElementById("chartSub").textContent = state.exams.length
+      ? `${curChartFilter}${subjFilter !== "ALL" ? " · " + subjFilter : ""} için kayıt yok`
+      : "Henüz deneme eklenmedi";
+    document.getElementById("chartAvg").textContent = "Ort: —";
+    chart.innerHTML = `<div class="chart-empty">Grafik ilk uygun denemeden sonra oluşur</div>`;
+  } else {
+    const pts = validFiltered.slice(-8);
+    const avg = pts.reduce((a, b) => a + getVal(b), 0) / pts.length;
+    document.getElementById("chartSub").textContent = `${curChartFilter}${subjFilter !== "ALL" ? " · " + subjFilter : ""} · Son ${pts.length} deneme`;
+    document.getElementById("chartAvg").textContent = `Ort: ${avg.toFixed(1)}`;
+    document.getElementById("coachTitle").textContent = "Yeni deneme ekle";
+    document.getElementById("coachDesc").textContent = `Son ${curChartFilter} netin ${pts[pts.length - 1].totalNet.toFixed(2)}.`;
+    const maxV = Math.max(subjFilter === "ALL" ? 40 : 10, ...pts.map(p => getVal(p)));
+    const w = 320, h = 114, pad = 20;
+    const coords = pts.map((p, i) => ({
+      x: pad + (pts.length === 1 ? (w - 2 * pad) / 2 : i * ((w - 2 * pad) / (pts.length - 1))),
+      y: h - pad - (Math.max(0, getVal(p)) / maxV) * (h - 2 * pad),
+      v: getVal(p), l: p.date.slice(5)
+    }));
+    const d = coords.map((c, i) => (i === 0 ? `M${c.x},${c.y}` : `L${c.x},${c.y}`)).join(" ");
+    const area = pts.length > 1 ? `${d} L${coords[coords.length - 1].x},${h - pad} L${coords[0].x},${h - pad} Z` : "";
+    chart.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:100%;">
+      <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <line x1="${pad}" y1="${h / 2}" x2="${w - pad}" y2="${h / 2}" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="3 3"/>
+      ${area ? `<path d="${area}" fill="var(--accent-soft)"/>` : ""}
+      <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      ${coords.map(c => `<circle cx="${c.x}" cy="${c.y}" r="3.5" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/>
+      <text x="${c.x}" y="${c.y - 9}" fill="var(--text)" font-size="9" font-weight="600" text-anchor="middle">${c.v.toFixed(1)}</text>
+      <text x="${c.x}" y="${h - 4}" fill="var(--text-tertiary)" font-size="8.5" text-anchor="middle">${c.l}</text>`).join("")}
+    </svg>`;
+  }
+}
+
+function setExFilter(f, btn) {
+  curExFilter = f;
+  btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderExams();
+}
+let lastDeletedExam = null;
+
+function deleteExam(id) {
+  const target = state.exams.find(e => e.id === id);
+  if (!target) return;
+  const label = `${target.pub} (${target.totalNet.toFixed(2)} net)`;
+  if (!confirm(`"${label}" denemesi silinsin mi?`)) return;
+  const idx = state.exams.findIndex(e => e.id === id);
+  lastDeletedExam = { exam: target, index: idx };
+  state.exams = state.exams.filter(e => e.id !== id);
+  saveState(); renderAll();
+  showUndoToast("Deneme silindi", () => {
+    if (!lastDeletedExam) return;
+    state.exams.splice(lastDeletedExam.index, 0, lastDeletedExam.exam);
+    lastDeletedExam = null;
+    saveState(); renderAll(); toast("Deneme geri yüklendi");
+  });
+}
+
+function showUndoToast(msg, onUndo) {
+  const el = document.getElementById("toast");
+  el.innerHTML = `<span style="margin-right:10px;">${msg}</span><button id="undoToastBtn" style="color:var(--accent);font-weight:700;background:none;border:none;cursor:pointer;padding:0;">Geri Al</button>`;
+  el.style.display = "block";
+  const btn = document.getElementById("undoToastBtn");
+  if (btn) btn.onclick = () => {
+    clearTimeout(window._tt);
+    el.style.display = "none";
+    onUndo();
+  };
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => { el.style.display = "none"; lastDeletedExam = null; }, 5000);
+}
+
+function renderExams() {
+  const list = state.exams.filter(e => curExFilter === "Branş" ? e.scope === "Branş Denemesi" : (e.type === curExFilter && e.scope !== "Branş Denemesi")).slice().reverse();
+  const wrap = document.getElementById("examListWrap");
+  if (!list.length) {
+    wrap.innerHTML = `<div class="empty-state">
+      <div class="empty-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <div style="font-size:15px;font-weight:600;color:var(--text);">Henüz ${curExFilter} denemesi yok</div>
+      <div class="meta-line mt-8" style="font-size:13px;">Sağ alttaki + düğmesiyle yeni deneme ekleyebilirsin.</div>
+    </div>`;
+    return;
+  }
+  wrap.innerHTML = list.map(e => {
+    const errEntries = Object.entries(e.errors || {}).filter(([, v]) => v);
+    const errHtml = errEntries.length
+      ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">
+          ${errEntries.slice(0, 6).map(([k, v]) => `<span class="tag ${v === 'Y' ? 'tag-red' : 'tag-amber'}">${v}: ${k.split('|')[1] || k}</span>`).join("")}
+          ${errEntries.length > 6 ? `<span class="tag">+${errEntries.length - 6}</span>` : ''}
+        </div>`
+      : '';
+    return `
+    <div class="surface">
+      <div class="row">
+        <div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="tag tag-accent">${e.type}</span>
+            ${e.branchSubj ? `<span class="tag">${e.branchSubj}</span>` : ''}
+            ${!e.errorsMapped ? '<span class="tag tag-amber">Hata eksik</span>' : ''}
+          </div>
+          <div style="font-size:16px;font-weight:600;margin-top:8px;">${e.pub}</div>
+          <div class="meta-line" style="font-size:12.5px;">${e.date} · ${e.scope}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="text-align:right;">
+            <div style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;">${e.totalNet.toFixed(2)}</div>
+            <div class="meta-line" style="font-size:11.5px;">net</div>
+          </div>
+          <button class="btn btn-secondary btn-xs" onclick="editExam(${e.id})" aria-label="Denemeyi düzenle">Düzenle</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
+        ${Object.entries(e.parts).map(([k, v]) => `<span class="tag">${k}: ${v.net.toFixed(2)}</span>`).join("")}
+      </div>
+      ${errHtml}
+    </div>`;
+  }).join("");
+}
+
+let exDraft = null, exStep = 0, editingExamId = null;
+function editExam(id) {
+  const e = state.exams.find(x => x.id === id);
+  if (!e) return;
+  editingExamId = id;
+  exDraft = {
+    type: e.type, scope: e.scope, branchSubj: e.branchSubj || "Türkçe",
+    pub: e.pub || "", date: e.date || todayISO(),
+    parts: JSON.parse(JSON.stringify(e.parts || {})),
+    errors: JSON.parse(JSON.stringify(e.errors || {}))
+  };
+  exStep = 0; renderExamStep(); openModal("examModal");
+}
+function getActiveExamSections() {
+  const all = EXAM_SECTIONS[exDraft.type] || [];
+  if (exDraft.scope === "Branş Denemesi") return [all.find(x => x.s === exDraft.branchSubj) || all[0]];
+  return all;
+}
+function openExamModal() {
+  editingExamId = null;
+  exDraft = { type: "TYT", scope: "Genel Deneme", branchSubj: "Türkçe", pub: "", date: todayISO(), parts: {}, errors: {} };
+  exStep = 0; renderExamStep(); openModal("examModal");
+}
+function markUnmappedDone() {
+  const t = state.exams.find(e => !e.errorsMapped);
+  if (!t) return;
+  t.errorsMapped = true; saveState(); renderAll(); toast("İşaretlendi");
+}
+function renderExamStep() {
+  const sections = getActiveExamSections();
+  const totalSteps = 1 + sections.length + 2;
+  document.getElementById("exDots").innerHTML = Array.from({ length: totalSteps }, (_, i) => `<span class="wiz-bar ${i <= exStep ? 'done' : ''}"></span>`).join("");
+  const body = document.getElementById("exStepBody");
+  const nextBtn = document.getElementById("exNextBtn");
+
+  if (exStep === 0) {
+    document.getElementById("exModalTitle").textContent = editingExamId ? "Denemeyi Düzenle" : "Yeni Deneme";
+    nextBtn.textContent = "Devam Et";
+    const availSecs = EXAM_SECTIONS[exDraft.type] || [];
+    if (!availSecs.some(x => x.s === exDraft.branchSubj)) exDraft.branchSubj = availSecs[0].s;
+    body.innerHTML = `
+      <div class="field"><label>Sınav Türü</label>
+        <div class="segmented">${["TYT","AYT","YDT"].map(t => `<button class="${exDraft.type === t ? 'active' : ''}" onclick="exDraft.type='${t}';exDraft.parts={};exDraft.errors={};renderExamStep();">${t}</button>`).join("")}</div>
+      </div>
+      <div class="field"><label>Kapsam</label>
+        <div class="segmented">${["Genel Deneme","Branş Denemesi"].map(s => `<button class="${exDraft.scope === s ? 'active' : ''}" onclick="exDraft.scope='${s}';exDraft.parts={};exDraft.errors={};renderExamStep();">${s}</button>`).join("")}</div>
+      </div>
+      ${exDraft.scope === "Branş Denemesi" ? `
+      <div class="field"><label>Branş Dersi</label>
+        <select class="input" onchange="exDraft.branchSubj=this.value;exDraft.parts={};exDraft.errors={};">
+          ${availSecs.map(x => `<option value="${x.s}" ${exDraft.branchSubj === x.s ? 'selected' : ''}>${x.s} (${x.q} soru)</option>`).join("")}
+        </select>
+      </div>` : ''}
+      <div class="field"><label>Yayın Adı (Opsiyonel)</label><input class="input" value="${exDraft.pub}" placeholder="Örn. Hız Yayınları" oninput="exDraft.pub=this.value"/></div>
+      <div class="field"><label>Tarih</label><input type="date" class="input" value="${exDraft.date}" onchange="exDraft.date=this.value"/></div>
+      ${editingExamId ? `<button class="btn btn-ghost-danger btn-block mt-16" onclick="closeModal('examModal');deleteExam(${editingExamId});">Bu Denemeyi Sil</button>` : ''}`;
+  } else if (exStep <= sections.length) {
+    const sec = sections[exStep - 1];
+    if (!exDraft.parts[sec.s]) exDraft.parts[sec.s] = { y: 0, b: 0, d: sec.q, net: sec.q };
+    const p = exDraft.parts[sec.s];
+    document.getElementById("exModalTitle").textContent = `${sec.s} (${sec.q} soru)`;
+    nextBtn.textContent = exStep < sections.length ? "Sonraki Ders" : "Hata Eşleştirme";
+    body.innerHTML = `
+      <div class="surface">
+        <div class="row"><span>Yanlış</span><strong style="color:var(--red);font-size:18px;font-variant-numeric:tabular-nums;" id="exYVal">${p.y}</strong></div>
+        <input type="range" min="0" max="${sec.q}" value="${p.y}" oninput="updExSlider('${sec.s}',${sec.q},+this.value,null)"/>
+      </div>
+      <div class="surface">
+        <div class="row"><span>Boş</span><strong style="color:var(--amber);font-size:18px;font-variant-numeric:tabular-nums;" id="exBVal">${p.b}</strong></div>
+        <input type="range" min="0" max="${sec.q}" value="${p.b}" oninput="updExSlider('${sec.s}',${sec.q},null,+this.value)"/>
+      </div>
+      <div class="surface" style="text-align:center;padding:24px 16px;">
+        <div class="meta-line">Doğru</div>
+        <div style="font-size:44px;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin:4px 0;" id="exDVal">${p.d}</div>
+        <div class="tag tag-accent" id="exNVal">Net: ${p.net.toFixed(2)}</div>
+      </div>`;
+  } else if (exStep === sections.length + 1) {
+    document.getElementById("exModalTitle").textContent = "Hata Eşleştirme";
+    nextBtn.textContent = "Özeti Gör";
+    const syl = getSyllabus()[exDraft.type] || {};
+    const allTopics = [];
+    Object.entries(syl).forEach(([subj, list]) => {
+      if (exDraft.scope === "Branş Denemesi" && subj !== exDraft.branchSubj) return;
+      list.forEach(t => allTopics.push({ subj, t }));
+    });
+    body.innerHTML = `
+      <input class="input" placeholder="Tüm konularda ara..." oninput="filterErrTopics(this.value)" style="margin-bottom:10px;"/>
+      <div id="errTopicsList">
+        ${allTopics.map(o => {
+          const k = `${o.subj}|${o.t}`;
+          const st = exDraft.errors[k] || "";
+          return `<div class="yb-row" data-n="${o.t.toLowerCase()} ${o.subj.toLowerCase()}">
+            <div><div style="font-size:14px;font-weight:500;">${o.t}</div><div class="meta-line" style="font-size:12px;">${o.subj}</div></div>
+            <button class="yb-btn ${st === 'Y' ? 'y-on' : ''}" onclick="toggleErr('${k}','Y',this)">Y</button>
+            <button class="yb-btn ${st === 'B' ? 'b-on' : ''}" onclick="toggleErr('${k}','B',this)">B</button>
+          </div>`;
+        }).join("")}
+      </div>`;
+  } else {
+    document.getElementById("exModalTitle").textContent = "Deneme Özeti";
+    nextBtn.textContent = "Kaydet";
+    const total = Object.values(exDraft.parts).reduce((a, b) => a + b.net, 0);
+    const errCount = Object.values(exDraft.errors).filter(Boolean).length;
+    body.innerHTML = `
+      <div class="surface" style="text-align:center;padding:24px 16px;">
+        <div class="meta-line">Toplam Net</div>
+        <div style="font-size:44px;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:var(--accent);">${total.toFixed(2)}</div>
+        <div class="meta-line mt-8" style="font-size:12.5px;">${errCount} konu Y/B olarak işaretlendi</div>
+      </div>
+      <div class="list-group">
+        ${Object.entries(exDraft.parts).map(([k, v]) => `
+          <div class="list-row">
+            <span class="list-title">${k}</span>
+            <strong style="font-variant-numeric:tabular-nums;color:${v.net < 0 ? 'var(--red)' : 'var(--text)'};">${v.net.toFixed(2)}</strong>
+          </div>`).join("")}
+      </div>`;
+  }
+}
+function updExSlider(subj, q, y, b) {
+  const p = exDraft.parts[subj];
+  if (y !== null) p.y = y;
+  if (b !== null) p.b = b;
+  if (p.y + p.b > q) p.b = q - p.y;
+  p.d = q - p.y - p.b;
+  p.net = p.d - p.y * 0.25;
+  document.getElementById("exYVal").textContent = p.y;
+  document.getElementById("exBVal").textContent = p.b;
+  document.getElementById("exDVal").textContent = p.d;
+  document.getElementById("exNVal").textContent = `Net: ${p.net.toFixed(2)}`;
+}
+function toggleErr(k, kind, btn) {
+  exDraft.errors[k] = exDraft.errors[k] === kind ? "" : kind;
+  const row = btn.parentElement;
+  row.querySelectorAll(".yb-btn")[0].classList.toggle("y-on", exDraft.errors[k] === "Y");
+  row.querySelectorAll(".yb-btn")[1].classList.toggle("b-on", exDraft.errors[k] === "B");
+}
+function filterErrTopics(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll("#errTopicsList .yb-row").forEach(r => { r.style.display = r.dataset.n.includes(q) ? "grid" : "none"; });
+}
+function examNext() {
+  const sections = getActiveExamSections();
+  if (exStep < sections.length + 2) { exStep++; renderExamStep(); return; }
+  const totalNet = Object.values(exDraft.parts).reduce((a, b) => a + b.net, 0);
+  const savedErrors = {};
+  Object.entries(exDraft.errors).forEach(([k, v]) => { if (v) savedErrors[k] = v; });
+  const examPayload = {
+    id: editingExamId || Date.now(), type: exDraft.type, scope: exDraft.scope,
+    branchSubj: exDraft.scope === "Branş Denemesi" ? exDraft.branchSubj : "",
+    pub: exDraft.pub.trim() || `${exDraft.type} ${exDraft.scope === 'Branş Denemesi' ? exDraft.branchSubj : 'Denemesi'}`,
+    date: exDraft.date, parts: exDraft.parts, totalNet,
+    errors: savedErrors, errorsMapped: Object.keys(savedErrors).length > 0
+  };
+  if (editingExamId) {
+    const idx = state.exams.findIndex(x => x.id === editingExamId);
+    if (idx !== -1) state.exams[idx] = examPayload; else state.exams.push(examPayload);
+    editingExamId = null; toast("Deneme güncellendi");
+  } else {
+    state.exams.push(examPayload); toast("Deneme kaydedildi");
+  }
+  saveState(); closeModal("examModal"); renderAll();
+}
+
+function renderCalendar() {
+  const days = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
+  const months = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  const now = new Date();
+  document.getElementById("calMonthTitle").textContent = `${months[now.getMonth()]} ${now.getFullYear()}`;
+  let html = "";
+  const d = new Date(); d.setDate(d.getDate() - 1);
+  for (let i = 0; i < 14; i++) {
+    const iso = localISO(d);
+    const isToday = iso === todayISO();
+    const list = state.tasks.filter(t => t.date === iso);
+    html += `<div class="cal-row">
+      <div class="cal-date ${isToday ? 'today' : ''}"><div class="cal-wd">${days[d.getDay()]}</div><div class="cal-num">${d.getDate()}</div></div>
+      <div>${list.length ? list.map(t => `<div class="task-card ${t.done ? 'done' : ''}">
+        <div class="row-start" style="flex:1;cursor:pointer;" onclick="toggleTask(${t.id})">
+          <div class="check ${t.done ? 'on' : ''}">${t.done ? '<svg class="ico-sm" viewBox="0 0 24 24" stroke="#000" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>' : ''}</div>
+          <div><div class="task-title">${t.title}</div><div class="task-time">${t.time || 'Gün içinde'}</div></div>
+        </div>
+        <button class="icon-del" onclick="deleteTask(${t.id})" aria-label="Görevi sil">
+          <svg class="ico-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>`).join("") : `<div class="meta-line" style="padding:10px 2px;font-size:13px;color:var(--text-tertiary);">Plan yok</div>`}</div>
+    </div>`;
+    d.setDate(d.getDate() + 1);
+  }
+  document.getElementById("calTimeline").innerHTML = html;
+}
+function openTaskModal() {
+  document.getElementById("tkDate").value = todayISO();
+  document.getElementById("tkTitle").value = "";
+  openModal("taskModal");
+}
+function saveTask() {
+  const title = document.getElementById("tkTitle").value.trim();
+  if (!title) return toast("Başlık gerekli");
+  state.tasks.push({ id: Date.now(), title, date: document.getElementById("tkDate").value || todayISO(), time: document.getElementById("tkTime").value || "", done: false });
+  saveState(); closeModal("taskModal"); renderAll(); toast("Görev eklendi");
+}
+function toggleTask(id) {
+  const t = state.tasks.find(x => x.id === id); if (!t) return;
+  t.done = !t.done;
+  if (t.done) state.activity[t.date] = (state.activity[t.date] || 0) + 45;
+  saveState(); renderAll();
+}
+function deleteTask(id) {
+  state.tasks = state.tasks.filter(x => x.id !== id);
+  saveState(); renderAll(); toast("Görev silindi");
+}
+
+function setCurriculum(c) {
+  state.curriculum = c; saveState();
+  document.getElementById("curMaarif").classList.toggle("active", c === "Maarif");
+  document.getElementById("curYks").classList.toggle("active", c === "YKS");
+  renderAll();
+}
+function setTopicExam(ex, btn) {
+  curTopicExam = ex;
+  btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderTopics();
+}
+function renderTopics() {
+  document.getElementById("curMaarif").classList.toggle("active", state.curriculum === "Maarif");
+  document.getElementById("curYks").classList.toggle("active", state.curriculum === "YKS");
+  document.getElementById("resBadge").textContent = state.resources.length;
+  const data = getSyllabus()[curTopicExam] || {};
+  document.getElementById("topicOverviewCard").innerHTML = Object.entries(data).map(([s, list]) => {
+    const done = list.filter(t => (state.topics[`${curTopicExam}|${s}|${t}`] || {}).done).length;
+    const worked = list.filter(t => !(state.topics[`${curTopicExam}|${s}|${t}`] || {}).done && (state.topics[`${curTopicExam}|${s}|${t}`] || {}).solved > 0).length;
+    return `<div class="prog-row">
+      <span style="color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s}</span>
+      <div class="prog-track"><div class="prog-done" style="width:${done / list.length * 100}%"></div><div class="prog-wip" style="width:${worked / list.length * 100}%"></div></div>
+      <span class="prog-stat">${done}/${list.length}</span>
+    </div>`;
+  }).join("");
+
+  document.getElementById("topicSubjectCards").innerHTML = Object.entries(data).map(([s, list]) => {
+    const done = list.filter(t => (state.topics[`${curTopicExam}|${s}|${t}`] || {}).done).length;
+    const code = SUBJECT_CODE[s] || s.slice(0, 2).toUpperCase();
+    return `<div class="surface surface-tight">
+      <div class="row" style="cursor:pointer;" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+        <div class="row-start">
+          <div class="subj-code">${code}</div>
+          <div>
+            <div style="font-size:15px;font-weight:600;">${s}</div>
+            <div class="meta-line" style="font-size:12px;">${done} / ${list.length} tamamlandı</div>
+          </div>
+        </div>
+        <span class="chevron"><svg class="ico-sm" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+      </div>
+      <div style="display:none;margin-top:10px;">
+        ${list.map(t => {
+          const k = `${curTopicExam}|${s}|${t}`;
+          const o = state.topics[k] || { done: false, solved: 0 };
+          return `<div class="topic-item">
+            <div class="row-start" style="flex:1;cursor:pointer;" onclick="togTopic('${k}')">
+              <div class="check ${o.done ? 'on' : ''}">${o.done ? '<svg class="ico-sm" viewBox="0 0 24 24" stroke="#000" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>' : ''}</div>
+              <div>
+                <div style="font-size:13.5px;${o.done ? 'text-decoration:line-through;color:var(--text-tertiary);' : ''}">${t}</div>
+                <div class="meta-line" style="font-size:11.5px;font-variant-numeric:tabular-nums;">${o.solved} soru</div>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="addQ('${k}', 20)">+20</button>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>`;
+  }).join("");
+}
+function togTopic(k) { const o = state.topics[k] || { done: false, solved: 0 }; o.done = !o.done; state.topics[k] = o; saveState(); renderAll(); }
+function addQ(k, n) { const o = state.topics[k] || { done: false, solved: 0 }; o.solved += n; state.topics[k] = o; saveState(); renderAll(); }
+
+function openResourcesModal() {
+  document.getElementById("pubList").innerHTML = PUBLISHERS.map(p => `<option value="${p}">`).join("");
+  renderResources(); openModal("resourcesModal");
+}
+function addResource() {
+  const name = document.getElementById("resName").value.trim();
+  if (!name) return toast("Kitap adı gerekli");
+  state.resources.push({ id: Date.now(), pub: document.getElementById("resPubSearch").value || "Özel", subj: document.getElementById("resSubj").value, name });
+  document.getElementById("resName").value = "";
+  saveState(); renderResources(); renderTopics();
+}
+function renderResources() {
+  const el = document.getElementById("resList");
+  el.innerHTML = state.resources.length
+    ? `<div class="list-group">${state.resources.map(r => `<div class="list-row">
+        <div><div class="list-title">${r.name}</div><div class="list-sub">${r.pub} · ${r.subj}</div></div>
+        <button class="text-btn muted" style="color:var(--red);" onclick="state.resources=state.resources.filter(x=>x.id!==${r.id});saveState();renderResources();renderTopics();">Sil</button>
+      </div>`).join("")}</div>`
+    : `<div class="empty-state" style="padding:32px 16px;">Henüz kaynak eklenmedi.</div>`;
+}
+
+let wizStep = 0;
+let wiz = { level: "Orta seviye", plan: "Konu eksiğim çok", subjCount: "Günde 3-4 ders", hours: 4, method: "Video izleyerek", mode: "Günlere göre", start: "Bugünden başlasın" };
+function openWizard() { wizStep = 0; renderWiz(); openModal("wizardModal"); }
+function wizBack() { if (wizStep > 0) { wizStep--; renderWiz(); } else closeModal("wizardModal"); }
+function wizNext() { if (wizStep < 6) { wizStep++; renderWiz(); return; } buildProgramFromWiz(); closeModal("wizardModal"); }
+function wizOptHtml(title, desc, key, val) {
+  const sel = wiz[key] === val;
+  return `<button class="wiz-opt ${sel ? 'sel' : ''}" onclick="wiz.${key}='${val}';renderWiz();">
+    <div><div style="font-size:15px;font-weight:600;">${title}</div>${desc ? `<div class="meta-line" style="font-size:12.5px;margin-top:2px;">${desc}</div>` : ""}</div>
+    <div class="wiz-radio">${sel ? '<svg class="ico-sm" viewBox="0 0 24 24" stroke="#000" stroke-width="3" style="width:12px;height:12px;"><path d="M5 13l4 4L19 7"/></svg>' : ''}</div>
+  </button>`;
+}
+function renderWiz() {
+  document.getElementById("wizDots").innerHTML = Array.from({ length: 7 }, (_, i) => `<span class="wiz-bar ${i <= wizStep ? 'done' : ''}"></span>`).join("");
+  const c = document.getElementById("wizContent");
+  document.getElementById("wizNextBtn").textContent = wizStep === 6 ? "Programı Başlat" : "Devam Et";
+  if (wizStep === 0) {
+    c.innerHTML = `<h2 class="large-title" style="font-size:26px;">Hangi seviyedesin?</h2><p class="meta-line" style="margin-bottom:18px;">Konu yoğunluğu ve soru sayısı seviyene göre ayarlanır.</p>`
+      + wizOptHtml("Temel", "TYT 20–50 net · Temelden başlayalım", "level", "Temel")
+      + wizOptHtml("Orta seviye", "TYT 50–70 · AYT 20–40 net", "level", "Orta seviye")
+      + wizOptHtml("İleri seviye", "TYT 70–100 · AYT 40–60 net", "level", "İleri seviye")
+      + wizOptHtml("Derece", "TYT 100+ · AYT 60+ net", "level", "Derece");
+  } else if (wizStep === 1) {
+    c.innerHTML = `<h2 class="large-title" style="font-size:26px;">Nasıl planlayalım?</h2><p class="meta-line" style="margin-bottom:18px;">Haftalık tempo stratejini belirle.</p>`
+      + wizOptHtml("Konu eksiğim çok", "Yeni konu ağırlıklı, arkasından pekiştirme sorusu", "plan", "Konu eksiğim çok")
+      + wizOptHtml("Netlerim artmıyor", "Az konu, bol soru ve hata analizi odaklı", "plan", "Netlerim artmıyor")
+      + wizOptHtml("Sürem yetişmiyor", "Yüksek getirili dersler önde, tempolu", "plan", "Sürem yetişmiyor")
+      + wizOptHtml("Sıfırdan başlıyorum", "Sıralı ve sürdürülebilir tempo", "plan", "Sıfırdan başlıyorum");
+  } else if (wizStep === 2) {
+    c.innerHTML = `<h2 class="large-title" style="font-size:26px;margin-bottom:18px;">Günde kaç ders?</h2>`
+      + wizOptHtml("Birçok ders", "Gün içinde farklı derslerden kısa bloklar", "subjCount", "Birçok ders")
+      + wizOptHtml("Günde 3-4 ders", "Dengeli konu ve soru dağılımı", "subjCount", "Günde 3-4 ders")
+      + wizOptHtml("Günde 2 ders", "Daha uzun ve derin odak blokları", "subjCount", "Günde 2 ders")
+      + wizOptHtml("Tek ders", "Gün boyu tek derse yoğunlaşma", "subjCount", "Tek ders");
+  } else if (wizStep === 3) {
+    c.innerHTML = `<h2 class="large-title" style="font-size:26px;margin-bottom:18px;">Günlük çalışma süren</h2>
+      <div class="surface" style="text-align:center;padding:28px 18px;">
+        <div style="font-size:46px;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums;">${wiz.hours} <span style="font-size:18px;color:var(--text-secondary);font-weight:500;">saat / gün</span></div>
+        <input type="range" min="1" max="12" value="${wiz.hours}" oninput="wiz.hours=+this.value;renderWiz();" style="margin:20px 0;"/>
+        <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;">
+          ${[3, 4, 6, 8, 10, 12].map(h => `<button class="btn ${wiz.hours === h ? 'btn-accent' : 'btn-secondary'} btn-sm" onclick="wiz.hours=${h};renderWiz();">${h}s</button>`).join("")}
+        </div>
+      </div>`;
+  } else if (wizStep === 4) {
+    c.innerHTML = `<h2 class="large-title" style="font-size:26px;margin-bottom:18px;">Çalışma yöntemin</h2>`
+      + wizOptHtml("Video izleyerek", "Konu anlatımı videoları eşliğinde", "method", "Video izleyerek")
+      + wizOptHtml("Not çıkararak", "Özet ve kavram haritası tutarak", "method", "Not çıkararak")
+      + wizOptHtml("Okuyarak", "Kitap ve fasikülden doğrudan", "method", "Okuyarak");
+  } else if (wizStep === 5) {
+    c.innerHTML = `<h2 class="large-title" style="font-size:26px;margin-bottom:18px;">Program düzeni</h2>`
+      + wizOptHtml("Saatli program", "Her görevin belirli başlangıç saati olsun", "mode", "Saatli program")
+      + wizOptHtml("Günlere göre", "Saat sınırı olmadan esnek sıralama", "mode", "Günlere göre");
+  } else {
+    c.innerHTML = `<h2 class="large-title" style="font-size:26px;margin-bottom:18px;">Başlangıç günü</h2>`
+      + wizOptHtml("Bugünden başlasın", "7 günlük plan bugün başlar", "start", "Bugünden başlasın")
+      + wizOptHtml("Yarından başlasın", "Bugün boş kalır, plan yarın başlar", "start", "Yarından başlasın");
+  }
+}
+function buildProgramFromWiz() {
+  const syl = getSyllabus();
+  const errorTopics = [];
+  state.exams.forEach(e => {
+    Object.entries(e.errors || {}).forEach(([k, v]) => {
+      if (v) {
+        const [s, t] = k.split("|");
+        if (s && t) errorTopics.push(`${e.type} ${s}: ${t} (${v} Tekrarı)`);
+      }
+    });
+  });
+
+  const basePool = [];
+  ["TYT", "AYT"].forEach(ex => Object.entries(syl[ex]).forEach(([s, list]) => list.forEach(t => {
+    if (!(state.topics[`${ex}|${s}|${t}`] || {}).done) basePool.push(`${ex} ${s}: ${t}`);
+  })));
+
+  const methodTag = wiz.method === "Video izleyerek" ? "Video + Soru"
+    : wiz.method === "Not çıkararak" ? "Özet + Test" : "Okuma + Soru";
+  const levelQs = wiz.level === "Temel" ? "15 soru" : wiz.level === "Derece" ? "40 soru" : wiz.level === "İleri seviye" ? "30 soru" : "20 soru";
+
+  const pool = wiz.plan === "Netlerim artmıyor"
+    ? [...new Set([...errorTopics, ...basePool])]
+    : [...new Set([...basePool, ...errorTopics])];
+
+  const subjPerDayMap = { "Tek ders": 1, "Günde 2 ders": 2, "Günde 3-4 ders": 3, "Birçok ders": 4 };
+  const targetPerDay = subjPerDayMap[wiz.subjCount] || 3;
+  const perDay = Math.max(1, Math.min(targetPerDay, Math.max(1, Math.round(wiz.hours / 1.5))));
+  const blockStepHours = Math.max(1, Math.floor(wiz.hours / perDay));
+
+  let idx = 0, offset = wiz.start === "Yarından başlasın" ? 1 : 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(); d.setDate(d.getDate() + i + offset);
+    const iso = localISO(d);
+    for (let b = 0; b < perDay; b++) {
+      const topicLabel = pool[idx % pool.length];
+      state.tasks.push({
+        id: Date.now() + i * 100 + b,
+        title: `${topicLabel} (${methodTag} · ${levelQs})`,
+        date: iso,
+        time: wiz.mode === "Saatli program" ? `${String(9 + b * blockStepHours).padStart(2, "0")}:00` : "",
+        done: false
+      });
+      idx++;
+    }
+  }
+  saveState(); switchTab("calendar"); toast("7 günlük kişisel plan oluşturuldu");
+}
+
+function renderFlipClock() {
+  const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+  const s = String(timerSec % 60).padStart(2, "0");
+  document.getElementById("flipClock").innerHTML =
+    `<div class="flip-digit">${m[0]}</div><div class="flip-digit">${m[1]}</div><div style="font-size:28px;font-weight:700;color:var(--text-tertiary);">:</div><div class="flip-digit">${s[0]}</div><div class="flip-digit">${s[1]}</div>`;
+  document.getElementById("pillTimerText").textContent = timerRun ? `${m}:${s}` : "Odaklan";
+  document.getElementById("focusDock").classList.toggle("running", timerRun);
+}
+function openFocusModal() { renderFlipClock(); openModal("focusModal"); }
+function setFocusMode(m) {
+  timerMode = m; stopTimer();
+  timerTargetMin = 25; timerSec = m === "pom" ? timerTargetMin * 60 : 0; timerElapsedBase = 0;
+  document.getElementById("fmPom").classList.toggle("active", m === "pom");
+  document.getElementById("fmStop").classList.toggle("active", m === "stop");
+  document.getElementById("pomBtns").style.display = m === "pom" ? "grid" : "none";
+  renderFlipClock();
+}
+function setPomMin(m) { stopTimer(); timerTargetMin = m; timerSec = m * 60; renderFlipClock(); }
+function toggleTimer() { timerRun ? stopTimer() : startTimer(); }
+function startTimer() {
+  if (timerRun) return;
+  timerRun = true;
+  document.getElementById("timerStartBtn").textContent = "Duraklat";
+  if (timerMode === "pom") timerEndAt = Date.now() + timerSec * 1000;
+  else timerStartAt = Date.now() - timerElapsedBase * 1000;
+  timerInt = setInterval(() => {
+    if (timerMode === "pom") {
+      timerSec = Math.max(0, Math.round((timerEndAt - Date.now()) / 1000));
+      if (timerSec === 0) { finishTimer(true); return; }
+    } else {
+      timerSec = Math.floor((Date.now() - timerStartAt) / 1000);
+      timerElapsedBase = timerSec;
+    }
+    renderFlipClock();
+  }, 500);
+  renderFlipClock();
+}
+function stopTimer() {
+  if (timerRun && timerMode === "pom") timerSec = Math.max(0, Math.round((timerEndAt - Date.now()) / 1000));
+  else if (timerRun && timerMode === "stop") { timerElapsedBase = Math.floor((Date.now() - timerStartAt) / 1000); timerSec = timerElapsedBase; }
+  timerRun = false; clearInterval(timerInt);
+  document.getElementById("timerStartBtn").textContent = "Başlat";
+  renderFlipClock();
+}
+function finishTimer(autoCompleted = false) {
+  if (timerRun) stopTimer();
+  const topic = (document.getElementById("focusTopic").value || "").trim() || "Genel Çalışma";
+  const elapsedSec = timerMode === "pom" ? (autoCompleted ? timerTargetMin * 60 : Math.max(0, timerTargetMin * 60 - timerSec)) : timerSec;
+  const mins = Math.max(1, Math.round(elapsedSec / 60));
+
+  state.activity[todayISO()] = (state.activity[todayISO()] || 0) + mins;
+  if (!state.sessions) state.sessions = [];
+  state.sessions.push({ id: Date.now(), date: todayISO(), topic, mins, mode: timerMode });
+
+  timerSec = timerMode === "pom" ? timerTargetMin * 60 : 0; timerElapsedBase = 0;
+  document.getElementById("focusTopic").value = "";
+  saveState(); renderAll(); toast(`+${mins} dk · ${topic} kaydedildi`);
+}
+
+function openGoalModal() {
+  document.getElementById("gName").value = state.profile.name;
+  document.getElementById("gGoal").value = state.profile.goal;
+  document.getElementById("gTyt").value = state.profile.targetTyt;
+  document.getElementById("gAyt").value = state.profile.targetAyt;
+  document.getElementById("gWeekHours").value = (state.weeklyGoal && state.weeklyGoal.hours) || 15;
+  openModal("goalModal");
+}
+function saveGoal() {
+  state.profile.name = document.getElementById("gName").value.trim() || "Fatih";
+  state.profile.goal = document.getElementById("gGoal").value.trim() || "Uçak Mühendisliği — İTÜ";
+  state.profile.targetTyt = +document.getElementById("gTyt").value || 95;
+  state.profile.targetAyt = +document.getElementById("gAyt").value || 65;
+  if (!state.weeklyGoal) state.weeklyGoal = { questions: 200, hours: 15 };
+  state.weeklyGoal.hours = Math.max(1, +document.getElementById("gWeekHours").value || 15);
+  saveState(); closeModal("goalModal"); renderAll(); toast("Kaydedildi");
+}
+function renderProfile() {
+  document.getElementById("profName").textContent = state.profile.name;
+  document.getElementById("profInitial").textContent = (state.profile.name || "F")[0].toUpperCase();
+  document.getElementById("profGoalSub").textContent = state.profile.goal;
+  document.getElementById("pStreak").textContent = calcStreak();
+  document.getElementById("pExams").textContent = state.exams.length;
+  document.getElementById("pBest").textContent = state.exams.length ? Math.max(...state.exams.map(e => e.totalNet)).toFixed(1) : "—";
+  const doneTopics = Object.values(state.topics).filter(t => t.done).length;
+  const solved = Object.values(state.topics).reduce((a, b) => a + (b.solved || 0), 0);
+  const mins = Object.values(state.activity).reduce((a, b) => a + b, 0);
+  const badges = [
+    ["Konu", `${doneTopics}/10`, doneTopics >= 10],
+    ["Soru", `${solved}/100`, solved >= 100],
+    ["Süre", `${Math.round(mins / 60)}/5s`, mins >= 300],
+    ["Deneme", `${state.exams.length}/1`, state.exams.length >= 1]
+  ];
+  document.getElementById("badgeCount").textContent = `${badges.filter(b => b[2]).length} / 4`;
+  document.getElementById("badgesRow").innerHTML = badges.map(b => `
+    <div class="badge-cell ${b[2] ? 'earned' : ''}">
+      <div class="b-name">${b[0]}</div>
+      <div class="b-val">${b[1]}</div>
+    </div>`).join("");
+}
+
+function openSettingsModal() { openModal("settingsModal"); }
+function openNotifModal() { document.getElementById("notifDot").style.display = "none"; openModal("notifModal"); }
+function exportData() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+  a.download = `yks2028-kocum-${todayISO()}.json`; a.click();
+}
+function importData(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { state = { ...JSON.parse(JSON.stringify(DEF)), ...JSON.parse(r.result) }; saveState(); renderAll(); toast("Yedek yüklendi"); } catch { toast("Geçersiz dosya"); } };
+  r.readAsText(f);
+}
+function resetAll() {
+  if (!confirm("Tüm veriler silinsin mi?")) return;
+  state = JSON.parse(JSON.stringify(DEF)); saveState(); renderAll(); toast("Sıfırlandı");
+}
+
+function renderAll() {
+  setTheme(state.theme); tickCD(); renderHome(); renderExams(); renderCalendar(); renderTopics(); renderProfile();
+}
+
+function openCalcModal() { runCalc(); openModal("calcModal"); }
+function fillCalcFromLast() {
+  const lt = [...state.exams].reverse().find(e => e.type === "TYT" && e.scope !== "Branş Denemesi");
+  const la = [...state.exams].reverse().find(e => e.type === "AYT" && e.scope !== "Branş Denemesi");
+  if (lt) document.getElementById("calcTyt").value = lt.totalNet.toFixed(2);
+  if (la) document.getElementById("calcAyt").value = la.totalNet.toFixed(2);
+  runCalc(); toast(lt || la ? "Son denemeler aktarıldı" : "Kayıtlı genel deneme bulunamadı");
+}
+function runCalc() {
+  const tyt = Math.max(0, Math.min(120, parseFloat(document.getElementById("calcTyt").value) || 0));
+  const ayt = Math.max(0, Math.min(80, parseFloat(document.getElementById("calcAyt").value) || 0));
+  const obp = Math.max(50, Math.min(100, parseFloat(document.getElementById("calcObp").value) || 85));
+  const raw = 100 + tyt * 1.32 + ayt * 3.0;
+  const placed = Math.min(560, raw + obp * 0.6);
+  document.getElementById("calcScoreOut").textContent = placed.toFixed(2);
+  let rank = "250.000+";
+  if (placed >= 530) rank = "İlk 2.000";
+  else if (placed >= 510) rank = "2.000 – 8.000";
+  else if (placed >= 485) rank = "8.000 – 22.000";
+  else if (placed >= 455) rank = "22.000 – 50.000";
+  else if (placed >= 420) rank = "50.000 – 95.000";
+  else if (placed >= 380) rank = "95.000 – 160.000";
+  else if (placed >= 340) rank = "160.000 – 250.000";
+  document.getElementById("calcRankOut").textContent = `Tahmini Sıralama: ${rank}`;
+}
+
+let fcIdx = 0, fcFlipped = false;
+function openFlashModal() { fcIdx = 0; fcFlipped = false; renderFlash(); openModal("flashModal"); }
+function renderFlash() {
+  if (!state.flashcards) state.flashcards = [];
+  const el = document.getElementById("flashPlayArea");
+  if (!state.flashcards.length) { el.innerHTML = `<div class="empty-state" style="padding:24px;">Henüz kart yok. Aşağıdan ekle.</div>`; return; }
+  const c = state.flashcards[fcIdx % state.flashcards.length];
+  el.innerHTML = `
+    <div class="flashcard ${fcFlipped ? 'flipped' : ''}" onclick="fcFlipped=!fcFlipped;renderFlash();">
+      <div class="meta-line" style="font-size:11px;margin-bottom:8px;">${fcFlipped ? 'CEVAP' : 'SORU / FORMÜL'} · ${(fcIdx % state.flashcards.length) + 1}/${state.flashcards.length}</div>
+      <div style="font-size:17px;font-weight:600;">${fcFlipped ? c.back : c.front}</div>
+      <div class="meta-line" style="font-size:11px;margin-top:12px;">Çevirmek için dokun</div>
+    </div>
+    <div class="grid-2">
+      <button class="btn btn-secondary btn-sm" onclick="fcIdx=(fcIdx-1+state.flashcards.length)%state.flashcards.length;fcFlipped=false;renderFlash();">← Önceki</button>
+      <button class="btn btn-secondary btn-sm" onclick="fcIdx=(fcIdx+1)%state.flashcards.length;fcFlipped=false;renderFlash();">Sonraki →</button>
+    </div>
+    <button class="btn btn-ghost-danger btn-sm btn-block mt-8" onclick="delFlash(${c.id})">Bu Kartı Sil</button>`;
+}
+function addFlashcard() {
+  const f = document.getElementById("fcFront").value.trim();
+  const b = document.getElementById("fcBack").value.trim();
+  if (!f || !b) return toast("Ön ve arka yüz gerekli");
+  if (!state.flashcards) state.flashcards = [];
+  state.flashcards.push({ id: Date.now(), front: f, back: b });
+  document.getElementById("fcFront").value = ""; document.getElementById("fcBack").value = "";
+  saveState(); renderFlash(); toast("Kart eklendi");
+}
+function delFlash(id) { state.flashcards = (state.flashcards || []).filter(x => x.id !== id); saveState(); renderFlash(); }
+
+function openReportModal() {
+  let last7Min = 0;
+  for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); last7Min += state.activity[localISO(d)] || 0; }
+  const totalSolved = Object.values(state.topics).reduce((a, b) => a + (b.solved || 0), 0);
+  const doneTopics = Object.values(state.topics).filter(t => t.done).length;
+  const bestNet = state.exams.length ? Math.max(...state.exams.map(e => e.totalNet)).toFixed(2) : "—";
+  document.getElementById("reportBody").innerHTML = `
+    <div class="report-grid">
+      <div class="report-stat"><div class="stat-num">${last7Min} dk</div><div class="stat-lbl">Son 7 gün süre</div></div>
+      <div class="report-stat"><div class="stat-num">${totalSolved}</div><div class="stat-lbl">Toplam soru</div></div>
+      <div class="report-stat"><div class="stat-num">${doneTopics}</div><div class="stat-lbl">Biten konu</div></div>
+      <div class="report-stat"><div class="stat-num">${bestNet}</div><div class="stat-lbl">En iyi net</div></div>
+    </div>
+    <div class="meta-line" style="font-size:12.5px;">Rapor tarihi: ${todayISO()} · ${state.profile.name} (${state.profile.cls})</div>`;
+  openModal("reportModal");
+}
+function exportReportCSV() {
+  let csv = "Tarih,Sure(dk)\n";
+  Object.entries(state.activity).sort().forEach(([k, v]) => { csv += `${k},${v}\n`; });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+  a.download = `yks2028-rapor-${todayISO()}.csv`; a.click(); toast("CSV raporu indirildi");
+}
+
+function compressImage(file, maxW = 800, quality = 0.65) {
+  return new Promise((resolve) => {
+    const r = new FileReader();
+    r.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxW / img.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.src = ev.target.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+function openSolverModal() { renderSolver(); openModal("solverModal"); }
+async function addQuestionPhoto() {
+  const note = document.getElementById("svNote").value.trim() || "Soru kaydı";
+  const subj = document.getElementById("svSubj").value;
+  const topic = (document.getElementById("svTopic")?.value || "").trim() || "Genel";
+  const status = document.getElementById("svStatus").value;
+  const file = document.getElementById("svFile").files[0];
+
+  const imgData = file ? await compressImage(file) : "";
+  if (!state.savedQuestions) state.savedQuestions = [];
+  state.savedQuestions.unshift({ id: Date.now(), date: todayISO(), subj, topic, status, note, img: imgData });
+
+  document.getElementById("svNote").value = "";
+  if (document.getElementById("svTopic")) document.getElementById("svTopic").value = "";
+  document.getElementById("svFile").value = "";
+  saveState(); renderSolver(); toast("Soru sıkıştırılıp kaydedildi");
+}
+function toggleQStatus(id) {
+  const q = (state.savedQuestions || []).find(x => x.id === id);
+  if (!q) return;
+  q.status = q.status === "Çözüldü" ? "Çözülemedi" : "Çözüldü";
+  saveState(); renderSolver();
+}
+function delQuestion(id) {
+  state.savedQuestions = (state.savedQuestions || []).filter(x => x.id !== id);
+  saveState(); renderSolver();
+}
+function renderSolver() {
+  const list = state.savedQuestions || [];
+  const el = document.getElementById("solverList");
+  if (!list.length) { el.innerHTML = `<div class="empty-state" style="padding:28px;">Henüz kaydedilen soru yok.</div>`; return; }
+  el.innerHTML = list.map(q => `
+    <div class="surface surface-tight">
+      <div class="row">
+        <div>
+          <span class="tag tag-accent">${q.subj}</span>
+          ${q.topic ? `<span class="tag">${q.topic}</span>` : ''}
+          <span class="tag ${q.status === 'Çözüldü' ? 'tag-green' : 'tag-red'}">${q.status}</span>
+          <div style="font-size:14px;font-weight:600;margin-top:6px;">${q.note}</div>
+          <div class="meta-line" style="font-size:11.5px;">${q.date}</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-secondary btn-xs" onclick="toggleQStatus(${q.id})">Değiştir</button>
+          <button class="btn btn-ghost-danger btn-xs" onclick="delQuestion(${q.id})">Sil</button>
+        </div>
+      </div>
+      ${q.img ? `<img src="${q.img}" class="q-thumb" alt="Soru"/>` : ''}
+    </div>`).join("");
+}
+
+function openAiCoachModal() {
+  if (!state.aiMessages) state.aiMessages = [];
+  if (!state.aiMessages.length) {
+    state.aiMessages.push({ role: "ai", text: `Merhaba ${state.profile.name}! Verilerini inceledim. Deneme analizi, günlük öneri veya zayıf konuların için bana soru sorabilirsin.` });
+    saveState();
+  }
+  renderAiChat(); openModal("aiCoachModal");
+}
+function clearAiChat() {
+  state.aiMessages = [{ role: "ai", text: `Sohbet temizlendi ${state.profile.name}. Yeni bir soru sorabilirsin.` }];
+  saveState(); renderAiChat();
+}
+function quickAi(t) { document.getElementById("aiInput").value = t; sendAiMsg(); }
+function sendAiMsg() {
+  const inp = document.getElementById("aiInput");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  if (!state.aiMessages) state.aiMessages = [];
+  state.aiMessages.push({ role: "user", text: txt });
+  inp.value = "";
+  state.aiMessages.push({ role: "ai", text: buildAiReply(txt.toLowerCase()) });
+  saveState(); renderAiChat();
+}
+function buildAiReply(q) {
+  if (q.includes("deneme") || q.includes("analiz") || q.includes("düş")) {
+    if (!state.exams.length) return "Henüz kayıtlı denemen yok. Denemeler sekmesinden ilk denemeni ekleyerek net trendini görebiliriz.";
+    const last = state.exams[state.exams.length - 1];
+    const avg = (state.exams.reduce((a, b) => a + b.totalNet, 0) / state.exams.length).toFixed(1);
+    return `Toplam ${state.exams.length} denemen var (Ortalama: ${avg} net). Son denemen "${last.pub}" (${last.totalNet.toFixed(2)} net). Yanlışlarını Hata Eşleştirme ekranında işaretleyerek hedefe daha hızlı odaklanabilirsin.`;
+  }
+  if (q.includes("zayıf") || q.includes("eksik") || q.includes("yanlış")) {
+    const errCounts = {};
+    state.exams.forEach(e => Object.entries(e.errors || {}).forEach(([k, v]) => {
+      if (v) errCounts[k.split("|")[1] || k] = (errCounts[k.split("|")[1] || k] || 0) + 1;
+    }));
+    (state.savedQuestions || []).filter(sq => sq.status === "Çözülemedi").forEach(sq => {
+      const key = sq.topic && sq.topic !== "Genel" ? `${sq.subj}: ${sq.topic}` : sq.subj;
+      errCounts[key] = (errCounts[key] || 0) + 1;
+    });
+    const top = Object.entries(errCounts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    if (!top.length) return "Denemelerinde veya soru arşivinde henüz işaretlenmiş eksik konu yok.";
+    return `En sık zorlandığın konular (deneme + çözülemeyen sorular): ${top.map(([k, v]) => `${k} (${v} kez)`).join(", ")}.`;
+  }
+  if (q.includes("bugün") || q.includes("çalış") || q.includes("öner")) {
+    const pending = state.tasks.filter(t => t.date === todayISO() && !t.done);
+    if (pending.length) return `Bugün için tamamlanmamış ${pending.length} görevin var. İlk sıradaki: "${pending[0].title}". Odaklan sayacını 25 dk başlatıp hemen bitirebilirsin!`;
+    return `Bugün için açık görev yok. Konular sekmesinden hiç başlamadığın bir Maarif konusuna 20 soru ekleyip çalışmaya başlayabilirsin.`;
+  }
+  return `Anladım! ${state.profile.goal} hedefin için düzenli deneme takibi ve günlük seri (${calcStreak()} gün) çok önemli. İstersen "Deneme analizim" veya "Zayıf konularım" butonlarına dokunabilirsin.`;
+}
+function renderAiChat() {
+  const box = document.getElementById("aiChatBox");
+  box.innerHTML = (state.aiMessages || []).map(m => `<div class="chat-msg ${m.role}">${m.text}</div>`).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+renderAll();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
